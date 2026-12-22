@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Midwest Documentary Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+:root{
+  /* Layout: parchment home with six chapter cards; each chapter is a view switched by the URL hash. */
+  --ink:#231f1c;
+  --muted:#6a5f55;
+  --parch:#efe6d4;
+  --parch-2:#e4d7bd;
+  --card:#f8f3e8;
+  --line:#d8c9aa;
+  --red:#b6403a;
+  --gold:#b5832e;
+  --teal:#2f7f93;
+  --mark:#ffe933;
+  --mark-soft:#fff6a8;
+  --focus:#1c4f8f;
+  --display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --italic:"Newsreader", Georgia, serif;
+  --body:"Public Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--parch)}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+   radial-gradient(1200px 600px at 50% 0%, #f3ebdb, var(--parch) 60%, var(--parch-2));
+  min-height:100vh}
+a{color:inherit}
+[hidden]{display:none!important}
+.view{display:none}
+.view.on{display:block}
+/* Demo disclaimer, shown at the top of every page */
+.demo-note{background:#1d1a18;color:#fff;text-align:center;padding:18px 22px 20px;border-bottom:4px solid var(--gold)}
+.demo-note h2{margin:0 0 8px;font-family:var(--body);font-weight:600;font-size:clamp(15px,2.2vw,20px);letter-spacing:.2em;color:#f2c76b}
+.demo-note p{margin:0 auto;max-width:980px;font-family:var(--body);font-weight:600;font-size:clamp(16px,2.6vw,24px);line-height:1.35;letter-spacing:.02em;text-transform:uppercase}
+
+/* Title words shared by home cards and chapter pages */
+.t{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+.t .s{font-family:var(--italic);font-style:italic;font-weight:500;font-size:.62em}
+.t .c{font-weight:400;letter-spacing:.01em}
+.t .m{font-weight:400;font-size:.8em}
+.t .b{font-weight:800;letter-spacing:-.005em}
+.ribbon{display:inline-block;align-self:flex-start;background:var(--rc,var(--gold));color:#fff;font-family:var(--body);font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 14px 4px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%)}
+
+/* ---------- Home ---------- */
+.hero{position:relative;text-align:center;padding:48px 16px 30px;overflow:hidden}
+.lake{position:absolute;font-family:var(--italic);font-style:italic;color:#8a8f93;opacity:.75;font-size:clamp(14px,2vw,26px);white-space:nowrap}
+.lake.sup{left:5%;top:10%;transform:rotate(-14deg)}
+.lake.mich{left:7%;top:48%;transform:rotate(-22deg)}
+.lake.huron{right:7%;top:38%;transform:rotate(-12deg)}
+.lake.erie{right:8%;top:76%;transform:rotate(-14deg)}
+.ohio{position:absolute;right:3%;top:14%;font-family:var(--display);letter-spacing:.18em;color:#6d625a;font-size:clamp(10px,1.5vw,17px);line-height:1.6;text-transform:uppercase;border-bottom:1px solid #8f8274;padding-bottom:8px}
+.hero .the{display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--italic);font-style:italic;letter-spacing:.35em;font-size:clamp(20px,3vw,34px);color:#3a322c}
+.hero .the::before,.hero .the::after{content:"";width:clamp(30px,8vw,110px);height:2px;background:var(--gold)}
+.hero h1{margin:0;font-family:var(--display);line-height:.95}
+.hero h1 .r{display:block;font-weight:600;letter-spacing:.06em;font-size:clamp(30px,6.6vw,84px)}
+.hero h1 .w{display:block;font-weight:800;letter-spacing:.015em;font-size:clamp(52px,12.6vw,168px)}
+.banner{display:inline-block;margin:10px 0 14px;background:var(--red);color:#fff;font-family:var(--italic);font-style:italic;font-weight:500;font-size:clamp(22px,4vw,46px);padding:2px clamp(30px,6vw,80px);position:relative;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.banner::before,.banner::after{content:"";position:absolute;top:0;bottom:0;width:18px;background:var(--red)}
+.banner::before{left:-12px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
+.banner::after{right:-12px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
+.sub{font-family:var(--italic);font-style:italic;letter-spacing:.18em;font-size:clamp(16px,2.2vw,26px);color:#3a322c}
+.cards{max-width:1080px;margin:8px auto 0;padding:0 18px 20px;display:flex;flex-direction:column;gap:clamp(22px,5vw,64px)}
+.card{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:linear-gradient(#fbf7ee,#f4ecdc);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(80,58,30,.18),inset 0 0 0 1px rgba(255,255,255,.6);text-decoration:none;overflow:hidden;min-height:200px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(80,58,30,.24),inset 0 0 0 1px rgba(255,255,255,.6)}
+.card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.card .art{position:relative;min-height:200px;margin:6px}
+.card .body{position:relative;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px 64px 20px 26px}
+.card.flip .art{order:2}
+.card.flip .body{order:1;padding:20px 26px 20px 30px}
+.card.flip .arrow{right:auto}
+.card .body .t{border-left:3px solid var(--rc);padding-left:16px;font-size:clamp(21px,3vw,36px)}
+.arrow{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px;line-height:1;background:rgba(255,255,255,.35)}
+.card.flip .arrow{right:20px}
+.card.flip .body{padding-right:70px}
+.art svg{width:100%;height:100%;display:block}
+.art.ch1{background:url("facsimile.jpg") 36% 47%/240% auto no-repeat;box-shadow:inset 0 0 0 1px var(--line)}
+.foot{text-align:center;font-family:var(--display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#6a5f55;padding:28px 16px 40px}
+.foot::before{content:"";display:block;width:28px;height:28px;margin:0 auto 10px;border:2px solid var(--gold);border-radius:50%}
+
+/* ---------- Chapter pages ---------- */
+.ch-wrap{max-width:1320px;margin:0 auto;padding:22px 20px 56px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;font-size:14px}
+.topbar a{text-decoration:none;color:var(--ink);font-weight:500;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.55)}
+.topbar a:hover{background:#fff}
+.topbar a:focus-visible,.pager a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar .pos{color:var(--muted);font-weight:600;letter-spacing:.08em;font-size:12px;text-transform:uppercase}
+.ch-head{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;max-width:860px}
+.ch-head .t{font-size:clamp(28px,4.6vw,52px)}
+.hint{margin:2px 0 0;color:var(--muted);font-size:15px;max-width:68ch}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
+.pager a{text-decoration:none;font-weight:500;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.55)}
+.pager a:hover{background:#fff}
+.soon{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rc,var(--gold));padding:22px 24px;max-width:720px;box-shadow:0 4px 14px rgba(80,58,30,.12)}
+.soon h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.soon p{margin:0;color:#3d352e}
+
+/* ---------- Chapter 1: Declaration interactive ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:28px;align-items:start}
+.facs{position:relative;background:#fff;padding:10px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(60,40,20,.18)}
+.facs-inner{position:relative;line-height:0}
+.facs img{width:100%;height:auto;display:block}
+.facs svg{position:absolute;inset:0;width:100%;height:100%}
+.region rect{fill:transparent;stroke:transparent;stroke-width:4;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .12s,stroke .12s}
+.region:hover rect{fill:rgba(255,140,0,.18)}
+.region.on rect{fill:rgba(255,120,0,.38);stroke:var(--focus);stroke-width:3}
+.region:focus{outline:none}
+.region:focus-visible rect{stroke:var(--focus);stroke-width:3}
+.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(60,40,20,.14)}
+.cols,.row{display:grid;grid-template-columns:1fr 1fr}
+.cols{position:sticky;top:0;background:#fff;z-index:1;border-bottom:2px solid var(--ink);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cols div{padding:10px 14px}
+.row{border-bottom:1px solid #e3dccb;cursor:pointer;transition:background .12s;position:relative}
+.row:last-child{border-bottom:0}
+.row>div{padding:12px 14px;font-size:14px}
+.row .txt{font-family:var(--italic);font-size:16.5px;line-height:1.45}
+.row .exp{color:#2c3945}
+.row:hover,.row.on{background:var(--mark-soft)}
+.row.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--focus)}
+.row:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.nomark{display:block;margin-top:6px;font-family:var(--body);font-size:11.5px;color:var(--muted)}
+
+
+/* ---------- Parent: Midwest Documentary Project ---------- */
+.mdp-head{position:relative;text-align:center;padding:30px 16px 22px;overflow:hidden}
+.mdp-head .act{position:absolute;left:3%;top:22px;max-width:220px;text-align:left;font-family:var(--italic);font-style:italic;color:#a89b86;font-size:clamp(11px,1.5vw,18px);line-height:1.5;transform:rotate(-5deg)}
+.mdp-head .nw{position:absolute;right:3%;top:22px;text-align:right;font-family:var(--display);letter-spacing:.28em;font-size:clamp(9px,1.1vw,13px);color:#7a6f63;text-transform:uppercase;line-height:2}
+.logo{display:inline-flex;flex-direction:column;align-items:center;background:rgba(248,243,232,.6);padding:10px 26px 12px}
+.logo svg{width:clamp(110px,14vw,170px);height:auto;display:block}
+.logo .the{font-family:var(--display);letter-spacing:.3em;font-size:clamp(13px,1.8vw,20px);color:#2a2622;margin-top:2px}
+.logo .mw{font-family:var(--display);font-weight:600;letter-spacing:.16em;font-size:clamp(38px,8vw,94px);line-height:1;color:#201c19}
+.logo .dp{font-family:var(--display);font-weight:600;letter-spacing:.34em;font-size:clamp(12px,2.3vw,27px);color:#201c19;margin-top:6px}
+.band{background:#2c4050;border-top:1px solid #1d2c38;border-bottom:1px solid #1d2c38;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.band nav{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:13px 16px}
+.band a{color:#efe6d4;text-decoration:none;font-family:var(--display);font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:2px 0;border-bottom:1px solid transparent}
+.band a:hover{border-bottom-color:#d9b36a}
+.band a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tiles{max-width:1000px;margin:clamp(26px,5vw,52px) auto 0;padding:0 18px 20px;display:flex;flex-direction:column;gap:clamp(14px,2.4vw,24px)}
+.tile{position:relative;display:block;aspect-ratio:765/270;min-height:170px;text-decoration:none;color:#f6eddb;border:3px solid #fbf6ea;box-shadow:0 4px 14px rgba(60,40,20,.3);overflow:hidden;background:#cdb88f;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,40,20,.35)}
+.tile:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.tile .map{position:absolute;inset:0;background:linear-gradient(#d9c79f,#cbb68c)}
+.tile .map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tile .lbl{position:absolute;font-family:var(--display);font-size:clamp(8px,1.25vw,13px);letter-spacing:.14em;text-transform:uppercase;color:#4a3d2d;white-space:nowrap;text-shadow:0 0 5px #efe0bd,0 0 2px #efe0bd}
+.tile .lbl.sc{font-family:var(--italic);font-style:italic;font-weight:600;letter-spacing:.01em;text-transform:none;color:#8a4b1c;font-size:clamp(10px,1.7vw,18px)}
+.tile .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(66,55,45,.95) 0%,rgba(86,73,60,.88) 32%,rgba(110,96,80,.45) 48%,rgba(110,96,80,0) 62%)}
+.tile .txt{position:absolute;left:clamp(16px,6%,56px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1vw,10px)}
+.tile .ttl{font-family:var(--display);font-weight:400;letter-spacing:.04em;line-height:1.02;font-size:clamp(20px,3.6vw,40px);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.tile .ttl i{display:block;font-family:var(--italic);font-weight:500;font-size:.72em;letter-spacing:.02em;margin-bottom:2px}
+.tile .go{font-family:var(--display);font-size:clamp(9px,1.25vw,13px);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.tile .ext{position:absolute;right:10px;bottom:6px;font-family:var(--body);font-size:11px;letter-spacing:.04em;color:#3b2f22;background:rgba(251,246,234,.8);padding:1px 8px}
+.mdp-foot{text-align:center;font-family:var(--display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#6a5f55;padding:30px 16px 44px}
+.sitebar{max-width:1080px;margin:0 auto;padding:14px 18px 0;font-size:14px}
+.sitebar a{text-decoration:none;color:var(--ink);font-weight:500;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.55);display:inline-block}
+.sitebar a:hover{background:#fff}
+.sitebar a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (max-width:640px){
+  .mdp-head .act,.mdp-head .nw{display:none}
+  .tile{aspect-ratio:auto;min-height:190px}
+  .tile .map{opacity:.85}
+  .tile .shade{background:linear-gradient(90deg,rgba(66,55,45,.95) 0%,rgba(86,73,60,.85) 55%,rgba(110,96,80,.3) 100%)}
+}
+
+/* ---------- Chapter 2: Flash point and fallout ---------- */
+.c2 .lead{font-family:var(--italic);font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:62ch;margin:0 0 30px;color:#2f2924}
+.c2 h2.part{display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,32px);margin:44px 0 6px;letter-spacing:.01em}
+.c2 h2.part span{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--rc,#3d7487);padding:4px 10px}
+.c2 .kicker{margin:0 0 20px;color:var(--muted);max-width:68ch}
+.c2 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.mapbox{background:#fff;padding:10px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(60,40,20,.16)}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox figcaption{font-size:13px;color:var(--muted);padding:8px 4px 2px}
+.why{display:flex;flex-direction:column;gap:14px}
+.why .pt{background:var(--card);border:1px solid var(--line);border-left:4px solid #3d7487;padding:14px 16px}
+.why .pt b{display:block;font-family:var(--display);font-size:18px;margin-bottom:3px}
+.why .pt p{margin:0;font-size:15px;color:#3d352e}
+.tl{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:92px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:80px 1fr;gap:28px;padding:0 0 22px;position:relative}
+.tl li::before{content:"";position:absolute;left:86px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--parch);border:3px solid #3d7487}
+.tl li.big::before{background:var(--red);border-color:var(--red)}
+.tl .d{font-family:var(--display);font-weight:800;font-size:15px;text-align:right;line-height:1.25;padding-top:2px}
+.tl .d small{display:block;font-weight:400;font-family:var(--body);font-size:12px;color:var(--muted)}
+.tl h3{margin:0 0 4px;font-family:var(--display);font-size:19px}
+.tl p{margin:0;font-size:15px;color:#3d352e;max-width:64ch}
+.tl .gw{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#3d7487}
+.quote{margin:8px 0 26px;padding:18px 24px;border-left:5px solid var(--red);background:var(--card);font-family:var(--italic);font-size:clamp(19px,2.4vw,26px);line-height:1.35;max-width:820px}
+.quote cite{display:block;margin-top:8px;font-family:var(--body);font-style:normal;font-size:13px;color:var(--muted)}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.link{background:var(--card);border:1px solid var(--line);padding:0;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(80,58,30,.1)}
+a.link{text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.link:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(80,58,30,.2)}
+a.link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.link .see{display:block;margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#3d7487}
+.link .cz{padding:12px 14px;background:#ece1c9;border-bottom:1px solid var(--line)}
+.link .cz small,.link .ef small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.link .cz b{font-family:var(--display);font-size:17px;line-height:1.2}
+.link .ef{padding:12px 14px;flex:1}
+.link .ef p{margin:0;font-size:14.5px;color:#3d352e}
+.link .ef .gr{display:block;margin-top:8px;font-family:var(--italic);font-style:italic;font-size:14.5px;color:var(--red)}
+.endcap{margin-top:30px;background:#2c4050;color:#efe6d4;padding:22px 26px;max-width:900px}
+.endcap b{font-family:var(--display);font-size:20px;display:block;margin-bottom:6px}
+.endcap p{margin:0;font-size:15.5px}
+.sources{margin-top:36px;font-size:13.5px;color:var(--muted);max-width:820px}
+.sources h3{font-family:var(--display);font-size:15px;color:var(--ink);margin:0 0 6px;letter-spacing:.06em;text-transform:uppercase}
+.sources ul{margin:0;padding-left:18px}
+.sources a{color:#2c4050}
+@media (max-width:900px){
+  .c2 .split{grid-template-columns:1fr}
+  .chain{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .chain{grid-template-columns:1fr}
+  .tl::before{left:14px}
+  .tl li{grid-template-columns:1fr;gap:4px;padding-left:38px}
+  .tl li::before{left:8px}
+  .tl .d{text-align:left}
+}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  .lake.mich,.lake.erie{display:none}
+}
+@media (max-width:640px){
+  .card,.card.flip{grid-template-columns:1fr}
+  .card .art,.card.flip .art{order:0;min-height:170px}
+  .card .body,.card.flip .body{order:1;padding:16px 18px 62px}
+  .arrow,.card.flip .arrow{top:auto;bottom:16px;transform:none;right:16px;width:36px;height:36px}
+  .ohio,.lake.huron{display:none}
+  .row>div{padding:10px;font-size:13px}
+  .row .txt{font-size:14.5px}
+}
+
+/* ---------- Chapters 3-6: shared additions (build on the Chapter 2 classes) ---------- */
+.cx .tl li::before{border-color:var(--rc)}
+.cx .tl li.big::before{background:var(--rc);border-color:var(--rc)}
+.cx .tl .gw,.cx .link .see{color:var(--rc)}
+.cx .why .pt{border-left-color:var(--rc)}
+.cx .quote{border-left-color:var(--rc)}
+.cx .tl h3 .n{display:inline-grid;place-items:center;min-width:26px;height:26px;margin-right:8px;padding:0 6px;border-radius:13px;background:var(--rc);color:#fff;font-family:var(--body);font-size:12.5px;font-weight:600;vertical-align:2px}
+.cx .tl .where{display:block;margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.yr{margin:26px 0 12px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.12em;color:var(--rc)}
+.mapbox .mk circle{stroke:#fff;stroke-width:2}
+.mapbox .mk text{font-family:"Public Sans",Arial,sans-serif;font-size:11px;font-weight:600;fill:#fff}
+.note{margin-top:22px;background:var(--card);border:1px solid var(--line);padding:16px 20px;max-width:900px}
+.note b{display:block;font-family:var(--display);font-size:18px;margin-bottom:4px}
+.note p{margin:0 0 8px;font-size:15px;color:#3d352e}
+.note p:last-child{margin-bottom:0}
+.stat{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 26px}
+.stat div{flex:1 1 160px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--rc);padding:14px 16px}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(24px,3.2vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:#3d352e}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.camp{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.camp h3{margin:0 0 4px;font-family:var(--display);font-size:20px}
+.camp p{margin:0 0 10px;font-size:14.5px;color:#3d352e}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;font-weight:600;padding:3px 9px;border:1px solid var(--line);background:#fff}
+.camp.hold .chips span.md{background:var(--rc);color:#fff;border-color:var(--rc)}
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);background:#fff;box-shadow:0 6px 24px rgba(60,40,20,.12)}
+.cmp{width:100%;border-collapse:collapse;min-width:760px}
+.cmp th{position:sticky;top:0;background:#fff;text-align:left;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:2px solid var(--ink)}
+.cmp td{vertical-align:top;padding:12px 14px;border-bottom:1px solid #e3dccb;font-size:14px}
+.cmp tr:last-child td{border-bottom:0}
+.cmp td.topic{font-family:var(--display);font-weight:800;font-size:16px;width:17%}
+.cmp td.topic small{display:block;margin-top:6px;font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;width:max-content;max-width:100%;white-space:normal}
+.tag-d{background:var(--red);color:#fff}
+.tag-w{background:var(--gold);color:#fff}
+.tag-s{background:#e4d7bd;color:#3d352e}
+.cmp .q{font-family:var(--italic);font-size:15.5px;line-height:1.45}
+.cmp .src{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px}
+@media (max-width:700px){.camps{grid-template-columns:1fr}}
+/* Video card (Chapter 6) */
+.vid{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rc,var(--red));padding:20px 22px;max-width:720px;margin:0 0 8px;box-shadow:0 4px 14px rgba(80,58,30,.12)}
+.vid .phone{position:relative;flex:0 0 150px;aspect-ratio:9/16;background:#1d1a18 url(ordinance-video.jpg) center/cover no-repeat;overflow:hidden;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);text-decoration:none}
+.vid .phone::before{content:"";grid-area:1/1;width:60px;height:60px;border-radius:50%;background:rgba(20,16,14,.62);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.vid .phone::after{content:"";grid-area:1/1;width:0;height:0;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.vid .phone:hover::before{background:rgba(182,64,58,.9)}
+.vid .phone:focus-visible,.vid .watch:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.vid .info{flex:1 1 240px;display:flex;flex-direction:column;gap:10px}
+.vid h2{font-family:var(--display);font-size:24px;line-height:1.15;margin:0}
+.vid .watch{align-self:flex-start;display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 18px;border-radius:4px}
+.vid .watch:hover{background:#000}
+.vid .more{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="lakes" viewBox="0 0 400 270">
+    <g style="fill:var(--lf,#8fb0c9);stroke:var(--ls,#5f7f9a)" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M62 84C90 40 165 22 222 38C250 47 244 72 210 82C172 94 122 108 88 102C68 99 56 93 62 84Z"/>
+      <path d="M186 112C200 100 217 106 220 128C224 162 220 196 206 207C193 214 182 202 184 186C187 160 177 132 186 112Z"/>
+      <path d="M232 106C257 90 292 100 302 122C307 142 286 152 266 152C250 152 240 163 233 152C226 137 222 119 232 106Z"/>
+      <path d="M246 192C276 176 322 168 348 180C337 194 292 207 256 208C243 207 239 199 246 192Z"/>
+      <path d="M338 142C358 133 384 141 381 153C372 162 347 162 338 154Z"/>
+    </g>
+  </symbol>
+</defs></svg>
+
+<aside class="demo-note" role="note" aria-label="Demo content note">
+  <h2>DEMO CONTENT NOTE</h2>
+  <p>This demo/proof of concept site has been produced from the project producer's outline, text and original video, with placeholder text generated by Claude AI. Project content for the public site will be human generated.</p>
+</aside>
+
+<!-- PARENT: MIDWEST DOCUMENTARY PROJECT -->
+<div class="view on" id="v-mdp" data-view="mdp">
+  <header class="mdp-head">
+    <div class="act">An Act<br>for the government<br>of the Territory<br>Northwest of the<br>River Ohio.<br>1787</div>
+    <div class="nw">The<br>Northwest<br>Territory</div>
+    <div class="logo">
+      <svg viewBox="50 24 340 195" aria-hidden="true" style="--lf:#2c4050;--ls:#2c4050"><use href="#lakes" width="400" height="270"/><g stroke="#a8762f" stroke-width="5" fill="none" stroke-linecap="round"><path d="M40 205C120 180 300 180 390 205"/><path d="M70 222C140 202 290 202 370 222"/></g></svg>
+      <div class="the">THE</div>
+      <div class="mw">MIDWEST</div>
+      <div class="dp">DOCUMENTARY PROJECT</div>
+    </div>
+  </header>
+  <div class="band"><nav aria-label="Sites" id="mdp-nav"></nav></div>
+  <main class="tiles" id="tiles"></main>
+  <div class="mdp-foot">Midwest Documentary Project</div>
+</div>
+
+<!-- PLACEHOLDER MODULES (Native American, Immigrant) -->
+<div class="view" id="v-module" data-view="module">
+  <div class="sitebar"><a href="#mdp">&larr; The Midwest Documentary Project</a></div>
+  <div class="ch-wrap">
+    <header class="ch-head" id="mod-head"></header>
+    <section class="soon" id="mod-soon"><h2>This chapter is in production</h2><p>The full chapter will appear here.</p></section>
+  </div>
+</div>
+
+<!-- REVOLUTIONARY MIDWEST HOME -->
+<div class="view" id="v-revolutionary" data-view="revolutionary">
+  <div class="sitebar"><a href="#mdp">&larr; The Midwest Documentary Project</a></div>
+  <header class="hero">
+    <span class="lake sup">L. Superior</span><span class="lake mich">L. Michigan</span><span class="lake huron">L. Huron</span><span class="lake erie">L. Erie</span>
+    <div class="ohio">The<br>Ohio<br>Country<br>1776</div>
+    <div class="the">THE</div>
+    <h1><span class="r">REVOLUTIONARY</span><span class="w">MIDWEST</span></h1>
+    <div class="banner">250 in the Heartland</div>
+    <div class="sub">A Visual History</div>
+  </header>
+  <main class="cards" id="cards"></main>
+  <div class="foot">A Midwest Documentary Project</div>
+</div>
+
+<!-- CHAPTER 1: DECLARATION -->
+<div class="view" id="v-declaration" data-view="declaration">
+  <div class="ch-wrap">
+    <nav class="topbar" aria-label="Chapter navigation"><a href="#revolutionary">&larr; The Revolutionary Midwest</a><span class="pos">Chapter 1 of 6</span></nav>
+    <header class="ch-head" id="head-declaration"></header>
+    <p class="hint" style="margin:-8px 0 22px">Point at a yellow passage on the document, or at a row in the table, to see how they connect. Click to hold a selection; press Esc to clear it.</p>
+    <div class="layout">
+      <section class="facs" aria-label="Facsimile of the Declaration of Independence with highlighted passages">
+        <div class="facs-inner">
+          <img src="facsimile.jpg" alt="Facsimile of the Declaration of Independence, July 4, 1776, with Midwest-related passages highlighted in yellow">
+          <svg id="overlay" viewBox="0 0 2400 2840" preserveAspectRatio="none"></svg>
+        </div>
+      </section>
+      <section class="panel" aria-label="Declaration text and explanation">
+        <div class="cols"><div>Declaration text</div><div>Explanation</div></div>
+        <div id="rows"></div>
+      </section>
+    </div>
+    <div class="pager" id="pager-declaration"></div>
+  </div>
+</div>
+
+<!-- CHAPTER 2: TRIGGERED -->
+<div class="view" id="v-washington" data-view="washington">
+  <div class="ch-wrap c2" style="--rc:#3d7487">
+    <nav class="topbar" aria-label="Chapter navigation"><a href="#revolutionary">&larr; The Revolutionary Midwest</a><span class="pos">Chapter 2 of 6</span></nav>
+    <header class="ch-head" id="head-washington"></header>
+    <p class="lead">The road to 1776 starts at a river junction in the future Midwest. A fight over the Ohio Country set off the French-Native American-British War (French &amp; Indian War), made a 21-year-old Virginian famous, and left Britain with the debts, troops and western rules that the colonists would rebel against.</p>
+
+    <h2 class="part"><span>Part 1</span>The flash point</h2>
+    <p class="kicker">Three empires, one prize. France needed the Ohio Valley to link Canada with Louisiana. Virginia's land speculators wanted it for settlement. The Native nations who lived there, including the Shawnee, Delaware and Mingo, wanted to keep it.</p>
+    <div class="split">
+      <figure class="mapbox" style="margin:0">
+        <svg viewBox="0 0 600 430" role="img" aria-labelledby="c2map-t">
+          <title id="c2map-t">Schematic map of the Ohio Country, 1753 to 1755: the French fort chain running south from Lake Erie to the Forks of the Ohio, and the Virginia route northwest to Fort Necessity</title>
+          <rect width="600" height="430" fill="#efe2c0"/>
+          <path d="M455 0H600V430H470L430 300 440 150Z" fill="#e7b9b2" opacity=".55"/>
+          <text x="520" y="250" text-anchor="middle" font-family="Source Serif 4,serif" font-size="13" letter-spacing="2" fill="#7a4a43">PENNSYLVANIA</text>
+          <text x="520" y="268" text-anchor="middle" font-family="Source Serif 4,serif" font-size="13" letter-spacing="2" fill="#7a4a43">&amp; VIRGINIA</text>
+          <text x="520" y="284" text-anchor="middle" font-family="Newsreader,serif" font-style="italic" font-size="12" fill="#7a4a43">British colonies</text>
+          <path d="M40 150C110 100 250 60 420 52C445 55 440 80 410 88C300 104 190 132 105 170C70 182 30 172 40 150Z" fill="#a9c6d6" stroke="#6f8fa6"/>
+          <text x="230" y="112" font-family="Newsreader,serif" font-style="italic" font-size="16" fill="#4f6d84" transform="rotate(-11 230 112)">Lake Erie</text>
+          <path d="M450 22C495 12 570 14 595 26V50C560 58 500 56 462 50C440 44 436 28 450 22Z" fill="#a9c6d6" stroke="#6f8fa6"/>
+          <text x="520" y="40" text-anchor="middle" font-family="Newsreader,serif" font-style="italic" font-size="13" fill="#4f6d84">L. Ontario</text>
+          <g fill="none" stroke="#6f8fa6" stroke-width="3" stroke-linecap="round">
+            <path d="M375 105C360 140 350 165 340 192C330 220 326 245 320 268"/>
+            <path d="M372 415C356 380 340 330 320 268"/>
+            <path d="M320 268C285 285 250 300 200 318C150 336 95 360 20 398"/>
+            <path d="M110 300C112 270 108 245 102 215"/>
+          </g>
+          <text x="352" y="232" font-family="Newsreader,serif" font-style="italic" font-size="12" fill="#4f6d84" transform="rotate(-70 352 232)">Allegheny R.</text>
+          <text x="356" y="372" font-family="Newsreader,serif" font-style="italic" font-size="12" fill="#4f6d84" transform="rotate(62 356 372)">Monongahela R.</text>
+          <text x="150" y="350" font-family="Newsreader,serif" font-style="italic" font-size="14" fill="#4f6d84" transform="rotate(-22 150 350)">Ohio River</text>
+          <text x="170" y="228" font-family="Source Serif 4,serif" font-size="15" letter-spacing="3" fill="#6d5a40">OHIO COUNTRY</text>
+          <text x="170" y="246" font-family="Newsreader,serif" font-style="italic" font-size="12" fill="#6d5a40">Shawnee, Delaware, Mingo lands</text>
+          <path d="M60 30L60 120" stroke="#2f5f86" stroke-width="2" marker-end="url(#ar2)"/>
+          <text x="70" y="40" font-family="Source Serif 4,serif" font-size="12" letter-spacing="1.5" fill="#2f5f86">TO NEW FRANCE</text>
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f5f86"/></marker></defs>
+          <path d="M332 96L346 134L338 192L320 268" fill="none" stroke="#2f5f86" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <path d="M520 410C470 395 420 380 372 350" fill="none" stroke="#b6403a" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <text x="470" y="420" font-family="Newsreader,serif" font-style="italic" font-size="12" fill="#b6403a">Virginians' road from Wills Creek</text>
+          <g font-family="Public Sans,Arial,sans-serif" font-size="12" fill="#231f1c">
+            <g fill="#2f5f86"><rect x="326" y="90" width="11" height="11"/><rect x="340" y="128" width="11" height="11"/><rect x="332" y="186" width="11" height="11"/><rect x="58" y="136" width="11" height="11"/><rect x="434" y="58" width="11" height="11"/></g>
+            <text x="282" y="86">Presque Isle</text>
+            <text x="356" y="138">Le Boeuf</text>
+            <text x="350" y="196">Venango</text>
+            <text x="20" y="132">Detroit</text>
+            <text x="404" y="80">Niagara</text>
+            <circle cx="320" cy="268" r="9" fill="#b6403a" stroke="#fff" stroke-width="2"/>
+            <text x="236" y="272" font-weight="600">Fort Duquesne</text>
+            <text x="230" y="287" font-size="11" fill="#6a5f55">Forks of the Ohio</text>
+            <circle cx="378" cy="336" r="5" fill="#b6403a"/><text x="388" y="333">Jumonville Glen</text>
+            <rect x="366" y="347" width="10" height="10" fill="#b6403a"/><text x="382" y="361">Fort Necessity</text>
+            <path d="M330 284l8 8M338 284l-8 8" stroke="#b6403a" stroke-width="2.5"/><text x="342" y="300" font-size="11">Braddock's defeat</text>
+            <circle cx="102" cy="212" r="5" fill="#6d5a40"/><text x="20" y="200" font-size="11">Pickawillany</text>
+          </g>
+          <g font-family="Public Sans,Arial,sans-serif" font-size="11" fill="#231f1c">
+            <rect x="14" y="404" width="10" height="10" fill="#2f5f86"/><text x="30" y="413">French fort</text>
+            <rect x="104" y="404" width="10" height="10" fill="#b6403a"/><text x="120" y="413">Washington, 1754</text>
+          </g>
+        </svg>
+        <figcaption>Schematic, not to scale. France's fort chain ran from Lake Erie down the Allegheny to the Forks of the Ohio, today's Pittsburgh.</figcaption>
+      </figure>
+      <div class="why">
+        <div class="pt"><b>France's link</b><p>The Ohio and its rivers joined New France on the Great Lakes to Louisiana on the Mississippi. In 1753 France built forts at Presque Isle, Le Boeuf and Venango to hold that route.</p></div>
+        <div class="pt"><b>Virginia's bet</b><p>The Ohio Company of Virginia, founded in 1749 to settle the Ohio Valley, counted Washington's brothers Lawrence and Augustine among its investors.</p></div>
+        <div class="pt"><b>The Native nations' homeland</b><p>Shawnee, Delaware, Mingo and other peoples lived in and traded through the valley, and played the rival empires against each other to keep it.</p></div>
+        <div class="pt"><b>The prize</b><p>Whoever held the Forks of the Ohio controlled the gateway to the whole interior.</p></div>
+      </div>
+    </div>
+
+    <h2 class="part"><span>Part 2</span>How the Ohio Country made George Washington</h2>
+    <p class="kicker">In five years Washington went from an unknown surveyor to the most famous soldier in the colonies, and every step happened in the Ohio Country.</p>
+    <ol class="tl">
+      <li><div class="d">Oct 1753<small>to Jan 1754</small></div><div><h3>The messenger</h3><p>Virginia's Lt. Gov. Robert Dinwiddie sends Washington, 21, to Fort Le Boeuf to order the French out. The French commander tells him the king's claim to the Ohio is "incontestable." The round trip runs almost 900 miles in winter.</p><span class="gw">Published: The Journal of Major George Washington</span></div></li>
+      <li><div class="d">Spring 1754</div><div><h3>The Forks fall</h3><p>Virginians start a fort at the Forks of the Ohio. A larger French force takes the site and builds Fort Duquesne. Washington, now a lieutenant colonel, marches west with about 160 militia.</p></div></li>
+      <li class="big"><div class="d">May 28, 1754</div><div><h3>Jumonville Glen: the first shots</h3><p>With the Seneca leader Tanaghrisson, the Half King, Washington's party surprises a French detachment at dawn. In about 15 minutes, 13 French are killed, including their commander Jumonville, and 21 are captured. The French said Jumonville was on a diplomatic mission.</p></div></li>
+      <li class="big"><div class="d">July 3, 1754</div><div><h3>Surrender at Fort Necessity</h3><p>A larger French and Native force traps Washington's roughly 400 men at Great Meadows. He surrenders, the only time in his career, and signs French terms that call Jumonville's death an "assassination." France uses it as propaganda; the war is on.</p></div></li>
+      <li class="big"><div class="d">July 9, 1755</div><div><h3>Braddock's defeat on the Monongahela</h3><p>General Edward Braddock's 2,100 British regulars and 500 colonials march on Fort Duquesne and are ambushed. The British lose 977 killed or wounded, and Braddock dies days later. Washington, a volunteer aide, has two horses shot from under him and four musket balls through his coat.</p><span class="gw">The hero of the disaster</span></div></li>
+      <li><div class="d">1755<small>to 1758</small></div><div><h3>Colonel of the Virginia Regiment</h3><p>Washington, 23, is given command of Virginia's 1,200-man regiment to defend the frontier.</p></div></li>
+      <li><div class="d">Nov 24, 1758</div><div><h3>The Forks change hands</h3><p>On General John Forbes's expedition, Washington's troops enter the smoking ruins of Fort Duquesne, abandoned by the French. The British rebuild it as Fort Pitt.</p></div></li>
+    </ol>
+    <blockquote class="quote">"The volley fired by a young Virginian in the backwoods of America set the world on fire."<cite>Horace Walpole, British writer and politician, on Jumonville Glen</cite></blockquote>
+    <p class="kicker" style="margin-top:-8px">What began in the Ohio Country spread into a world war, the Seven Years' War. In North America it ended with the Treaty of Paris in 1763: France gave Britain all of its land east of the Mississippi, the Midwest included.</p>
+
+    <h2 class="part"><span>Part 3</span>The fallout: from the Ohio to independence</h2>
+    <p class="kicker">Britain won the Midwest in the French-Native American-British War (French &amp; Indian War), and then had to pay for it, defend it and govern it. Each answer it chose pushed the colonies toward revolution, and many show up as grievances in the Declaration of Independence (see Chapter 1).</p>
+    <div class="chain">
+      <a class="link" href="#declaration/r5"><div class="cz"><small>The cost</small><b>A huge war debt</b></div><div class="ef"><small>So Britain</small><p>taxed the colonies to help pay it: sugar duties (1764), the Stamp Act (1765), the Townshend duties (1767) and the tea monopoly (1773).</p><span class="gr">"For imposing Taxes on us without our Consent"</span><span class="see">See the passage in Chapter 1 &rarr;</span></div></a>
+      <a class="link" href="#declaration/r2"><div class="cz"><small>The new frontier</small><b>Pontiac's War, 1763</b></div><div class="ef"><small>So Britain</small><p>faced a Native alliance that took every western fort but Fort Pitt and Detroit, and kept regular troops in America in peacetime.</p><span class="gr">"Standing Armies without the Consent of our legislatures"</span><span class="see">See the passage in Chapter 1 &rarr;</span></div></a>
+      <a class="link" href="#declaration/r0"><div class="cz"><small>The land</small><b>Proclamation of 1763</b></div><div class="ef"><small>So Britain</small><p>banned colonial settlement west of the Appalachians, closing the Ohio Country that Virginia's speculators, Washington among them, had fought for.</p><span class="gr">"He has endeavoured to prevent the population of these States"</span><span class="see">See the passage in Chapter 1 &rarr;</span></div></a>
+      <a class="link" href="#declaration/r6"><div class="cz"><small>The government</small><b>Quebec Act, 1774</b></div><div class="ef"><small>So Britain</small><p>extended Quebec south to the Ohio River, under crown rule and French civil law, putting the Midwest out of the colonies' reach.</p><span class="gr">"enlarging its Boundaries"</span><span class="see">See the passage in Chapter 1 &rarr;</span></div></a>
+      <a class="link" href="#declaration/r7"><div class="cz"><small>The alliances</small><b>British and Native partners</b></div><div class="ef"><small>So colonists</small><p>saw British ties with Midwest nations as a threat on their frontiers. Most Native nations sided with Britain once war came.</p><span class="gr">"the inhabitants of our frontiers"</span><span class="see">See the passage in Chapter 1 &rarr;</span></div></a>
+      <a class="link" href="#declaration"><div class="cz"><small>The result</small><b>1775 to 1776</b></div><div class="ef"><small>So the colonies</small><p>moved from protest to boycott to war at Lexington and Concord, and then to independence.</p><span class="gr">Declaration of Independence, July 4, 1776</span></div></a>
+    </div>
+    <div class="endcap"><b>The arc of Chapter 2</b><p>In 1754 Washington fought at the Forks of the Ohio for the British Empire. Twenty-one years later he took command of an army fighting against it, over the debts, troops and land rules that the war for the Midwest had left behind.</p></div>
+
+    <div class="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>George Washington's Mount Vernon, <a href="https://www.mountvernon.org/george-washington/french-indian-war/ten-facts-about-george-washington-and-the-french-indian-war">Ten Facts About George Washington and the French &amp; Indian War</a></li>
+        <li>National Park Service, Fort Necessity National Battlefield, <a href="https://www.nps.gov/fone/learn/historyculture/jumonville-glen.htm">Jumonville Glen</a></li>
+        <li>U.S. Department of State, Office of the Historian, <a href="https://history.state.gov/milestones/1750-1775/french-indian-war">French and Indian War/Seven Years' War, 1754 to 63</a></li>
+        <li>Office of the Historian, <a href="https://history.state.gov/milestones/1750-1775/proclamation-line-1763">Proclamation Line of 1763, Quebec Act of 1774 and Westward Expansion</a></li>
+        <li>Office of the Historian, <a href="https://history.state.gov/milestones/1750-1775/parliamentary-taxation">Parliamentary Taxation of Colonies, 1763 to 1775</a></li>
+      </ul>
+    </div>
+    <div class="pager" id="pager-washington"></div>
+  </div>
+</div>
+
+
+<!-- CHAPTER 3: REVOLUTION IN THE HEARTLAND -->
+<div class="view" id="v-battles" data-view="battles">
+  <div class="ch-wrap c2 cx" style="--rc:#b6403a">
+    <nav class="topbar" aria-label="Chapter navigation"><a href="#revolutionary">&larr; The Revolutionary Midwest</a><span class="pos">Chapter 3 of 6</span></nav>
+    <header class="ch-head" id="head-battles"></header>
+    <p class="lead">Most Americans picture the Revolution at Lexington, Saratoga and Yorktown. In the Midwest it was a different war: small forces, huge distances, French villages, a Spanish ally, and Native nations defending their homelands against militias from Virginia, Kentucky and Pennsylvania. Here are twenty of its fights, captures and raids, and one massacre.</p>
+
+    <h2 class="part"><span>Part 1</span>Who was fighting</h2>
+    <p class="kicker">There were no great armies here. Detroit was Britain's western headquarters, and most of the fighting was raid and counter-raid across the Ohio River.</p>
+    <div class="split">
+      <figure class="mapbox" style="margin:0">
+        <svg viewBox="0 0 640 480" role="img" aria-labelledby="c3map-t">
+          <title id="c3map-t">Schematic map of the Old Northwest showing where the twenty engagements of Chapter 3 took place, numbered to match the list below</title>
+          <rect width="640" height="480" fill="#efe2c0"/>
+          <path d="M520 480L560 300 640 260V480Z" fill="#e7b9b2" opacity=".5"/>
+          <text x="590" y="440" text-anchor="middle" font-family="Source Serif 4,serif" font-size="11" letter-spacing="1.5" fill="#7a4a43">VIRGINIA</text>
+          <text x="420" y="462" text-anchor="middle" font-family="Source Serif 4,serif" font-size="11" letter-spacing="1.5" fill="#7a4a43">KENTUCKY (VIRGINIA)</text>
+          <g fill="#a9c6d6" stroke="#6f8fa6">
+            <path d="M120 40C170 18 270 14 330 30C346 40 330 58 300 62C240 70 170 78 130 70C108 64 104 48 120 40Z"/>
+            <path d="M262 84C276 76 292 84 292 110C294 160 290 220 278 246C268 262 254 250 256 226C258 180 250 120 262 84Z"/>
+            <path d="M320 80C345 70 392 84 404 120C410 150 392 180 370 190C350 196 334 186 330 160C326 130 306 96 320 80Z"/>
+            <path d="M440 196C480 172 540 152 580 150C592 160 570 178 540 190C505 204 470 214 448 214C436 212 432 202 440 196Z"/>
+          </g>
+          <text x="190" y="50" font-family="Newsreader,serif" font-style="italic" font-size="13" fill="#4f6d84">Lake Superior</text>
+          <text x="248" y="150" font-family="Newsreader,serif" font-style="italic" font-size="12" fill="#4f6d84" transform="rotate(-84 248 150)">Lake Michigan</text>
+          <text x="340" y="140" font-family="Newsreader,serif" font-style="italic" font-size="12" fill="#4f6d84">L. Huron</text>
+          <text x="480" y="186" font-family="Newsreader,serif" font-style="italic" font-size="12" fill="#4f6d84" transform="rotate(-18 480 186)">Lake Erie</text>
+          <g fill="none" stroke="#6f8fa6" stroke-width="2.6" stroke-linecap="round">
+            <path d="M110 0C104 80 100 200 96 300C94 360 112 410 140 480"/>
+            <path d="M0 300C40 304 70 314 97 326"/>
+            <path d="M600 262C560 300 520 320 470 345C420 370 360 384 300 400C240 418 190 436 146 452"/>
+          </g>
+          <g fill="none" stroke="#6f8fa6" stroke-width="1.6" stroke-linecap="round">
+            <path d="M240 240C200 260 160 290 102 318"/>
+            <path d="M335 236C310 280 280 330 262 380C256 400 252 420 250 428"/>
+            <path d="M372 252C384 290 392 330 384 370"/>
+            <path d="M512 226C506 270 498 310 478 342"/>
+            <path d="M444 248C446 228 448 210 450 200"/>
+          </g>
+          <text x="118" y="200" font-family="Newsreader,serif" font-style="italic" font-size="12" fill="#4f6d84" transform="rotate(88 118 200)">Mississippi R.</text>
+          <text x="300" y="418" font-family="Newsreader,serif" font-style="italic" font-size="13" fill="#4f6d84" transform="rotate(-14 300 418)">Ohio River</text>
+          <text x="282" y="318" font-family="Newsreader,serif" font-style="italic" font-size="11" fill="#4f6d84" transform="rotate(-66 282 318)">Wabash R.</text>
+          <text x="14" y="292" font-family="Newsreader,serif" font-style="italic" font-size="11" fill="#4f6d84">Missouri R.</text>
+          <text x="20" y="250" font-family="Source Serif 4,serif" font-size="11" letter-spacing="1.5" fill="#6d5a40">SPANISH</text>
+          <text x="20" y="264" font-family="Source Serif 4,serif" font-size="11" letter-spacing="1.5" fill="#6d5a40">LOUISIANA</text>
+          <rect x="424" y="158" width="11" height="11" fill="#2f5f86"/>
+          <text x="438" y="152" font-family="Public Sans,Arial,sans-serif" font-size="12" font-weight="600" fill="#2f5f86">Detroit</text>
+          <text x="438" y="166" font-family="Public Sans,Arial,sans-serif" font-size="10.5" fill="#2f5f86">British HQ</text>
+          <g class="mk" fill="#b6403a">
+            <circle cx="122" cy="398" r="10"/><text x="122" y="402" text-anchor="middle">1</text>
+            <rect x="106" y="318" width="34" height="20" rx="10"/><text x="123" y="332" text-anchor="middle">2·9</text>
+            <circle cx="84" cy="328" r="10"/><text x="84" y="332" text-anchor="middle">8</text>
+            <rect x="238" y="360" width="46" height="20" rx="10"/><text x="261" y="374" text-anchor="middle">3·4·6</text>
+            <circle cx="514" cy="262" r="10"/><text x="514" y="266" text-anchor="middle">5</text>
+            <circle cx="412" cy="332" r="10"/><text x="412" y="336" text-anchor="middle">7</text>
+            <circle cx="392" cy="308" r="10"/><text x="392" y="312" text-anchor="middle">10</text>
+            <circle cx="345" cy="250" r="10"/><text x="345" y="254" text-anchor="middle">11</text>
+            <rect x="290" y="196" width="40" height="20" rx="10"/><text x="310" y="210" text-anchor="middle">12·14</text>
+            <circle cx="268" cy="226" r="10"/><text x="268" y="230" text-anchor="middle">13</text>
+            <circle cx="484" cy="290" r="10"/><text x="484" y="294" text-anchor="middle">15</text>
+            <circle cx="376" cy="368" r="10"/><text x="376" y="372" text-anchor="middle">16</text>
+            <circle cx="536" cy="286" r="10"/><text x="536" y="290" text-anchor="middle">17</text>
+            <circle cx="440" cy="236" r="10"/><text x="440" y="240" text-anchor="middle">18</text>
+            <circle cx="464" cy="258" r="10"/><text x="464" y="262" text-anchor="middle">19</text>
+            <circle cx="368" cy="282" r="10"/><text x="368" y="286" text-anchor="middle">20</text>
+          </g>
+        </svg>
+        <figcaption>Schematic, not to scale. Numbers match the list in Part 2. Most American expeditions set out from Kentucky (then part of Virginia) or from Fort Pitt.</figcaption>
+      </figure>
+      <div class="why">
+        <div class="pt"><b>Britain at Detroit</b><p>Lt. Gov. Henry Hamilton ran the western war from Detroit, supplying Native allies who raided Kentucky and the Pennsylvania frontier.</p></div>
+        <div class="pt"><b>Virginia and Kentucky</b><p>In 1778 Virginia's governor, Patrick Henry, secretly commissioned George Rogers Clark to strike the British posts in the Illinois Country.</p></div>
+        <div class="pt"><b>The Native nations</b><p>Shawnee, Wyandot, Mingo, Miami, Potawatomi and others fought mostly alongside Britain to stop American settlement. Some Delaware (Lenape) leaders allied with the United States in the 1778 Treaty of Fort Pitt, its first written treaty with a Native nation.</p></div>
+        <div class="pt"><b>The French and the Spanish</b><p>French villagers at Kaskaskia, Cahokia and Vincennes mostly sided with Clark. Spain, at war with Britain from 1779, held St. Louis across the Mississippi.</p></div>
+      </div>
+    </div>
+
+    <h2 class="part"><span>Part 2</span>The twenty</h2>
+    <p class="kicker">Numbered in date order to match the map. Some were pitched fights, some were bloodless captures, and one was the killing of unarmed people.</p>
+
+    <div class="yr">1778</div>
+    <ol class="tl">
+      <li class="big"><div class="d">July 4</div><div><span class="where">Kaskaskia, Illinois</span><h3><span class="n">1</span>Clark takes Kaskaskia</h3><p>About 175 men under George Rogers Clark slip into the French town at night and capture its British commander without a shot.</p></div></li>
+      <li><div class="d">July</div><div><span class="where">Cahokia, Illinois</span><h3><span class="n">2</span>Cahokia surrenders</h3><p>Days later Captain Joseph Bowman's riders take Cahokia, across the Mississippi from St. Louis, also without a fight.</p></div></li>
+      <li><div class="d">Summer</div><div><span class="where">Vincennes, Indiana</span><h3><span class="n">3</span>Vincennes changes sides</h3><p>Father Pierre Gibault persuades the people of Vincennes to swear allegiance to the United States. Clark leaves Captain Leonard Helm in charge of the fort.</p></div></li>
+      <li><div class="d">Dec 17</div><div><span class="where">Vincennes, Indiana</span><h3><span class="n">4</span>Hamilton retakes Vincennes</h3><p>Hamilton marches from Detroit with British regulars, militia and Native allies and recaptures the fort, which he holds as Fort Sackville.</p></div></li>
+    </ol>
+
+    <div class="yr">1779</div>
+    <ol class="tl">
+      <li><div class="d">Feb 22<small>to March</small></div><div><span class="where">Bolivar, Ohio</span><h3><span class="n">5</span>Siege of Fort Laurens</h3><p>At the only fort built in Ohio during the war, British-led Wyandot and Mingo warriors ambush a work party, killing 17 and capturing 2, then besiege the half-starved garrison for about a month. The Americans abandon the fort that August.</p></div></li>
+      <li class="big"><div class="d">Feb 23<small>to 25</small></div><div><span class="where">Vincennes, Indiana</span><h3><span class="n">6</span>Clark's winter march and Fort Sackville</h3><p>Clark leads about 170 men some 180 miles across flooded prairie, sometimes chest-deep in icy water, and surprises Hamilton. After Clark has captured Native warriors executed in sight of the fort, Hamilton surrenders and is sent to Virginia as a prisoner.</p><span class="gw">The best-known fight of the western war</span></div></li>
+      <li><div class="d">May</div><div><span class="where">Near Xenia, Ohio</span><h3><span class="n">7</span>Bowman's raid on Chillicothe</h3><p>About 300 Kentuckians under Colonel John Bowman attack the Shawnee town of Chillicothe. They burn much of it but are driven off; the Shawnee leader Blackfish is mortally wounded.</p></div></li>
+    </ol>
+
+    <div class="yr">1780</div>
+    <ol class="tl">
+      <li class="big"><div class="d">May 26</div><div><span class="where">St. Louis, Missouri</span><h3><span class="n">8</span>Battle of St. Louis</h3><p>A large British-organized force, mostly Native warriors with Canadian traders, attacks Spanish St. Louis. About 300 Spanish soldiers and French militia under the ailing Lt. Gov. Fernando de Leyba hold the town.</p><span class="gw">The westernmost battle of the Revolution</span></div></li>
+      <li><div class="d">May 26</div><div><span class="where">Cahokia, Illinois</span><h3><span class="n">9</span>Attack on Cahokia</h3><p>The same day, part of the force strikes Cahokia across the river, where Clark has just arrived. It is turned back.</p></div></li>
+      <li><div class="d">Aug 8</div><div><span class="where">Near Springfield, Ohio</span><h3><span class="n">10</span>Battle of Piqua</h3><p>Clark leads about 1,000 Kentuckians north, burns Chillicothe again, and defeats the Shawnee at their town of Piqua (Peckuwe) on the Mad River.</p></div></li>
+      <li><div class="d">Nov 5</div><div><span class="where">Eel River, Indiana</span><h3><span class="n">11</span>La Balme's defeat</h3><p>Augustin de La Balme, a French cavalry officer, raids the Miami town of Kekionga (today's Fort Wayne) with about 100 French villagers. Miami warriors under Little Turtle catch them on the Eel River; La Balme and 30 to 40 of his men are killed.</p></div></li>
+      <li><div class="d">Late 1780</div><div><span class="where">Niles, Michigan</span><h3><span class="n">12</span>Raid on Fort St. Joseph</h3><p>A small party from Cahokia under Jean-Baptiste Hamelin and Thomas Brady loots the British trading post while its Potawatomi neighbors are away hunting.</p></div></li>
+      <li><div class="d">Dec 5</div><div><span class="where">Indiana Dunes</span><h3><span class="n">13</span>Petit Fort</h3><p>British-allied traders and Potawatomi catch the raiders near Lake Michigan. Four are killed and seven captured; a few escape into the woods.</p></div></li>
+    </ol>
+
+    <div class="yr">1781</div>
+    <ol class="tl">
+      <li class="big"><div class="d">Feb 12</div><div><span class="where">Niles, Michigan</span><h3><span class="n">14</span>Spain takes Fort St. Joseph</h3><p>Captain Eugenio Pourré leads Spanish militia and Native allies from St. Louis across Illinois in winter, seizes the post and claims the region for Spain before marching home.</p><span class="gw">A Spanish flag over Michigan</span></div></li>
+      <li><div class="d">April</div><div><span class="where">Coshocton, Ohio</span><h3><span class="n">15</span>Brodhead's Coshocton campaign</h3><p>Colonel Daniel Brodhead marches from Fort Pitt and destroys Coshocton, the Delaware capital, after many Delaware turn toward Britain.</p></div></li>
+      <li><div class="d">Aug 24</div><div><span class="where">Near Aurora, Indiana</span><h3><span class="n">16</span>Lochry's defeat</h3><p>About 100 Pennsylvania militia under Archibald Lochry, floating down the Ohio to join Clark, are ambushed by the Mohawk leader Joseph Brant. About 40 are killed and the rest captured.</p></div></li>
+    </ol>
+
+    <div class="yr">1782</div>
+    <ol class="tl">
+      <li class="big"><div class="d">March 8</div><div><span class="where">Gnadenhutten, Ohio</span><h3><span class="n">17</span>The Gnadenhutten massacre</h3><p>Pennsylvania militia under David Williamson kill 96 Christian Delaware men, women and children at a Moravian mission town. The victims were unarmed and had taken no side in the war.</p></div></li>
+      <li><div class="d">June 4<small>to 5</small></div><div><span class="where">Upper Sandusky, Ohio</span><h3><span class="n">18</span>Battle of Sandusky</h3><p>Colonel William Crawford's expedition against the Wyandot and Delaware towns is met and surrounded by Native warriors and British rangers from Detroit.</p></div></li>
+      <li><div class="d">June 6</div><div><span class="where">Olentangy River, Ohio</span><h3><span class="n">19</span>Battle of Olentangy</h3><p>Crawford's retreating army fights a running battle on its way home. Crawford is captured and, on June 11, burned at the stake by the Delaware in revenge for Gnadenhutten.</p></div></li>
+      <li><div class="d">Nov 10</div><div><span class="where">Piqua, Ohio</span><h3><span class="n">20</span>Clark's last campaign</h3><p>After a Kentucky defeat at Blue Licks, Clark leads about 1,000 men against the Shawnee towns on the Great Miami River and burns them. It is one of the last campaigns of the war in the West.</p></div></li>
+    </ol>
+
+    <h2 class="part"><span>Part 3</span>Why it mattered</h2>
+    <p class="kicker">When the war ended, the United States held Kaskaskia, Cahokia and Vincennes. Britain still held Detroit and Michilimackinac, and the Native nations still held most of the land and had not been beaten.</p>
+    <div class="note"><b>Did Clark win the Midwest?</b><p>For generations Americans said yes: Clark's conquest of the Illinois Country gave the peace negotiators their claim to the region.</p><p>Many historians now give it less weight. The diplomats in Paris rarely mentioned Clark, and Britain's decision to give up the West had more to do with its own politics. Chapter 4 picks up the story at the peace table.</p></div>
+    <div class="endcap"><b>The arc of Chapter 3</b><p>The Revolution in the Midwest was fought by a few thousand people across a territory larger than the thirteen states. Its violence, from Fort Sackville to Gnadenhutten, set the pattern for decades of war over who would own the region.</p></div>
+
+    <div class="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>National Park Service, <a href="https://www.nps.gov/gero/index.htm">George Rogers Clark National Historical Park</a></li>
+        <li>National Park Service, <a href="https://www.nps.gov/articles/000/battle-of-st-louis.htm">The Battle of St. Louis</a></li>
+        <li>Journal of the American Revolution, <a href="https://allthingsliberty.com/2019/12/the-siege-of-fort-laurens-1778-1779/">The Siege of Fort Laurens, 1778 to 1779</a></li>
+        <li>Indiana Historical Bureau, <a href="https://www.in.gov/history/state-historical-markers/find-a-marker/lochrys-defeat">Lochry's Defeat historical marker</a></li>
+        <li>Fort Laurens Museum, <a href="https://fortlaurensmuseum.org/history">History of Fort Laurens</a></li>
+      </ul>
+    </div>
+    <div class="pager" id="pager-battles"></div>
+  </div>
+</div>
+
+<!-- CHAPTER 4: BEN FRANKLIN'S BOOTY -->
+<div class="view" id="v-franklin" data-view="franklin">
+  <div class="ch-wrap c2 cx" style="--rc:#b5832e">
+    <nav class="topbar" aria-label="Chapter navigation"><a href="#revolutionary">&larr; The Revolutionary Midwest</a><span class="pos">Chapter 4 of 6</span></nav>
+    <header class="ch-head" id="head-franklin"></header>
+    <p class="lead">When the fighting stopped, Britain still held Detroit, Niagara and Michilimackinac, and America's own allies, France and Spain, wanted the new nation kept east of the mountains. Yet the peace treaty of 1783 gave the United States everything to the Mississippi, the whole Midwest included. Benjamin Franklin and his fellow commissioners won it at the table.</p>
+
+    <h2 class="part"><span>Part 1</span>Everyone at the table wanted something</h2>
+    <p class="kicker">Four powers bargained over the Midwest in Paris in 1782. The people who lived there were not invited.</p>
+    <div class="why" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="pt"><b>Britain</b><p>Lord Shelburne, prime minister from July 1782, wanted a generous peace that would pull the United States away from France and win back its trade.</p></div>
+      <div class="pt"><b>France</b><p>Foreign minister Vergennes was America's ally, but he was also tied to Spain and had no interest in a large, independent United States.</p></div>
+      <div class="pt"><b>Spain</b><p>Spain wanted the Americans kept away from the Mississippi and the Gulf. Some historians think its 1781 seizure of Fort St. Joseph (Chapter 3) was meant to support a claim at the talks.</p></div>
+      <div class="pt"><b>The Native nations</b><p>The Shawnee, Miami, Wyandot, Delaware and others held most of the land. They were not at the table, and the final treaty does not mention them.</p></div>
+    </div>
+
+    <h2 class="part"><span>Part 2</span>How the Midwest was won in Paris</h2>
+    <p class="kicker">Congress ordered its commissioners to follow France's lead. They did not, and that made the difference.</p>
+    <ol class="tl">
+      <li><div class="d">June 1781</div><div><h3>Bound to France</h3><p>Congress names a peace commission of John Adams, Benjamin Franklin, John Jay, Henry Laurens and Thomas Jefferson, who never went. Its instructions say to do nothing without France's "knowledge and concurrence."</p></div></li>
+      <li><div class="d">Spring 1782</div><div><h3>Franklin and Oswald</h3><p>After Yorktown, Britain's new government sends Richard Oswald, a Scottish merchant, to Paris to talk with Franklin, the only commissioner then on hand.</p></div></li>
+      <li class="big"><div class="d">July 10, 1782</div><div><h3>Franklin's list</h3><p>Franklin gives Oswald his "necessary" terms: independence, settled boundaries, fishing rights, and Canada cut back at least to its borders before the Quebec Act. Undoing the Quebec Act meant taking the Midwest back out of Canada. As an "advisable" extra, he suggested Britain hand over all of Canada.</p><span class="gw">The Midwest goes on the table</span></div></li>
+      <li><div class="d">Sept 1782</div><div><h3>Jay smells a deal</h3><p>Jay learns that a French diplomat, Gérard de Rayneval, has gone secretly to London. Rayneval had suggested that Britain keep the land north of the Ohio. Jay concludes France will not fight for American claims in the West.</p></div></li>
+      <li><div class="d">Fall 1782</div><div><h3>A choice of lines</h3><p>Britain offers two northern borders: the 45th parallel straight west to the Mississippi, or a line through the middle of the Great Lakes. The Americans take the lakes.</p></div></li>
+      <li class="big"><div class="d">Nov 30, 1782</div><div><h3>Preliminary peace</h3><p>Adams, Franklin, Jay and Laurens sign preliminary articles with Britain without first consulting France. Franklin smooths things over with Vergennes and even secures another French loan.</p></div></li>
+      <li class="big"><div class="d">Sept 3, 1783</div><div><h3>The Treaty of Paris</h3><p>The final treaty is signed. Congress ratifies it at Annapolis on January 14, 1784.</p></div></li>
+      <li><div class="d">1796</div><div><h3>The forts, at last</h3><p>Britain keeps its posts at Detroit and Michilimackinac for thirteen more years, until the Jay Treaty of 1794 requires it to leave.</p></div></li>
+    </ol>
+
+    <blockquote class="quote">"...through the middle of said lake until it arrives at the water communication between that lake and Lake Huron; ... thence through the middle of said lake to the water communication between that lake and Lake Superior..."<cite>Treaty of Paris, 1783, Article 2. These lines handed the future Ohio, Indiana, Illinois, Michigan, Wisconsin and part of Minnesota to the United States.</cite></blockquote>
+
+    <h2 class="part"><span>Part 3</span>The maps that might have been</h2>
+    <p class="kicker">The border Americans take for granted was one choice among several. Each of these was proposed or offered in 1782.</p>
+    <div class="chain">
+      <div class="link"><div class="cz"><small>France's hint</small><b>The Ohio River line</b></div><div class="ef"><small>The Midwest would have</small><p>stayed British, as part of Quebec under the Act of 1774, with the United States stopping at the Ohio.</p><span class="gr">Suggested by Rayneval, 1782</span></div></div>
+      <div class="link"><div class="cz"><small>Britain's first offer</small><b>The 45th parallel</b></div><div class="ef"><small>The United States would have</small><p>gained much of today's southern Ontario but lost the northern parts of Michigan, Wisconsin and Minnesota.</p><span class="gr">Offered by Britain, 1782</span></div></div>
+      <div class="link"><div class="cz"><small>The choice</small><b>The Great Lakes line</b></div><div class="ef"><small>The United States got</small><p>a water border through the lakes and everything south of it to the Mississippi, with the river open to both nations.</p><span class="gr">Treaty of Paris, Articles 2 and 8</span></div></div>
+    </div>
+    <div class="endcap"><b>The arc of Chapter 4</b><p>Franklin's "booty" roughly doubled the size of the United States. It came with problems: Britain kept its forts, the Native nations had not given up their land, and the states began fighting over who owned the prize. Chapter 5 follows that fight.</p></div>
+
+    <div class="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>Treaty of Paris, 1783, full text, <a href="https://teachingamericanhistory.org/document/treaty-of-paris/">Teaching American History</a></li>
+        <li>U.S. Department of State, Office of the Historian, <a href="https://history.state.gov/milestones/1776-1783/treaty">Treaty of Paris, 1783</a></li>
+        <li>University of Nebraska, <a href="https://treatiesportal.unl.edu/paris1783/index.html">Treaty of Paris (1783), facsimile and transcription</a></li>
+      </ul>
+    </div>
+    <div class="pager" id="pager-franklin"></div>
+  </div>
+</div>
+
+<!-- CHAPTER 5: LAND GRAB -->
+<div class="view" id="v-infant-america" data-view="infant-america">
+  <div class="ch-wrap c2 cx" style="--rc:#2f7f93">
+    <nav class="topbar" aria-label="Chapter navigation"><a href="#revolutionary">&larr; The Revolutionary Midwest</a><span class="pos">Chapter 5 of 6</span></nav>
+    <header class="ch-head" id="head-infant-america"></header>
+    <p class="lead">For more than three years the United States fought a war, signed an alliance with France and borrowed money abroad without a ratified constitution. One state held out, and the reason was the Midwest. Maryland refused to approve the Articles of Confederation until Virginia gave up its claim to the land northwest of the Ohio River.</p>
+
+    <div class="stat">
+      <div><b>Nov 15, 1777</b><span>Congress adopts the Articles and sends them to the states. Every state must ratify.</span></div>
+      <div><b>12 of 13</b><span>States that had ratified by early 1779. Maryland stood alone.</span></div>
+      <div><b>3 yrs, 3 mos, 14 days</b><span>From adoption to March 1, 1781, when Maryland finally signed and the Articles took effect.</span></div>
+    </div>
+
+    <h2 class="part"><span>Part 1</span>The standoff</h2>
+    <p class="kicker">Colonial charters had been written when no one knew how big the continent was. Some read as if a colony ran all the way to the Pacific.</p>
+    <div class="camps">
+      <div class="camp"><h3>States with western claims</h3><p>Their charters, or treaties with Native nations, reached past the Appalachians. Virginia's 1609 charter ran "from sea to sea, west and northwest," and covered the whole Old Northwest.</p><div class="chips"><span>Virginia</span><span>New York</span><span>Massachusetts</span><span>Connecticut</span><span>North Carolina</span><span>South Carolina</span><span>Georgia</span></div></div>
+      <div class="camp hold"><h3>States with fixed borders</h3><p>They had no western land to sell, and feared that their landed neighbors would grow rich and powerful and draw away their people.</p><div class="chips"><span class="md">Maryland</span><span>Delaware</span><span>New Jersey</span><span>Pennsylvania</span><span>Rhode Island</span><span>New Hampshire</span></div></div>
+    </div>
+    <div class="why" style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="pt"><b>Virginia's case</b><p>Its charter gave it the land, and Clark had conquered the Illinois Country under a Virginia commission. In late 1778 Virginia organized the region as Illinois County.</p></div>
+      <div class="pt"><b>Maryland's case</b><p>Land won from Britain by the blood and money of all thirteen states should belong to all of them, and Congress should divide it into new, independent states.</p></div>
+      <div class="pt"><b>The money</b><p>A state with western land could pay its debts and its soldiers in land instead of taxes. Prominent Marylanders also had shares in the Illinois and Wabash land companies, whose purchases from Native nations Virginia refused to recognize.</p></div>
+    </div>
+
+    <h2 class="part"><span>Part 2</span>How the deadlock broke</h2>
+    <p class="kicker">New York moved first, Congress made a promise about the future of the West, and Virginia gave way.</p>
+    <ol class="tl">
+      <li><div class="d">Nov 1777</div><div><h3>The Articles go to the states</h3><p>Congress asks every legislature to ratify by March 10, 1778. Nine do. The rest follow over the next year, except Maryland.</p></div></li>
+      <li><div class="d">Feb 1779</div><div><h3>Delaware signs</h3><p>With New Jersey's signature in November 1778 and Delaware's in February 1779, Maryland is the last state out.</p></div></li>
+      <li class="big"><div class="d">May 21, 1779</div><div><h3>Maryland draws the line</h3><p>Maryland's instructions to its delegates are read in Congress: it will not ratify until the western lands become the common property of the United States.</p></div></li>
+      <li><div class="d">1779</div><div><h3>Virginia opens a land office</h3><p>Virginia begins selling western land on its own, which hardens Maryland's opposition.</p></div></li>
+      <li><div class="d">Feb 1780</div><div><h3>New York breaks ranks</h3><p>New York, whose western claim was the weakest, offers to give it to Congress.</p></div></li>
+      <li class="big"><div class="d">Oct 10, 1780</div><div><h3>Congress makes a promise</h3><p>Congress pledges that ceded western land will be sold for the common benefit and "settled and formed into distinct republican states," equal members of the Union. This idea becomes the core of the Northwest Ordinance (Chapter 6).</p></div></li>
+      <li class="big"><div class="d">Jan 2, 1781</div><div><h3>Virginia offers the Old Northwest</h3><p>Virginia's legislature offers its claim north of the Ohio, on conditions. One voids private purchases from Native nations, which cuts out the land companies.</p></div></li>
+      <li><div class="d">Feb 2, 1781</div><div><h3>Maryland gives way</h3><p>With British raiders in the Chesapeake, and France's minister, the Chevalier de La Luzerne, pressing for unity, Maryland's legislature authorizes ratification.</p></div></li>
+      <li class="big"><div class="d">March 1, 1781</div><div><h3>A constitution at last</h3><p>Maryland's delegates sign. The Articles of Confederation take effect, seven months before Yorktown.</p><span class="gw">The United States has a ratified government</span></div></li>
+      <li><div class="d">March 1, 1784</div><div><h3>The deed is done</h3><p>Congress accepts Virginia's revised deed of cession. The same day, a committee led by Thomas Jefferson reports a plan for governing the West, the first draft of what becomes the Northwest Ordinance.</p></div></li>
+      <li><div class="d">1785<small>to 1802</small></div><div><h3>The rest follow</h3><p>Massachusetts (1785), Connecticut (1786, keeping its Western Reserve in Ohio until 1800), South Carolina (1787), North Carolina (1790) and Georgia (1802) cede their claims.</p></div></li>
+    </ol>
+
+    <h2 class="part"><span>Part 3</span>How the Midwest nearly killed America, and then saved it</h2>
+    <p class="kicker">The fight over the West left the young nation without a legal government for years. Settling it gave the nation its first shared property and its plan for growth.</p>
+    <div class="chain">
+      <div class="link"><div class="cz"><small>The danger</small><b>No legal government</b></div><div class="ef"><small>From 1777 to 1781</small><p>Congress ran the war, made treaties and borrowed abroad on authority the states had never formally granted.</p><span class="gr">Maryland held out for over three years</span></div></div>
+      <div class="link"><div class="cz"><small>The compromise</small><b>A national domain</b></div><div class="ef"><small>For the first time</small><p>the United States owned land in common. Selling it, under the Land Ordinance of 1785, became a way to pay the war debt.</p><span class="gr">Virginia's cession, accepted 1784</span></div></div>
+      <a class="link" href="#constitution"><div class="cz"><small>The promise</small><b>New, equal states</b></div><div class="ef"><small>Congress pledged</small><p>that the West would become new states with the same rights as the old ones, not colonies of the East.</p><span class="gr">"distinct republican states"</span><span class="see">Continue to Chapter 6 &rarr;</span></div></a>
+    </div>
+    <div class="endcap"><b>The arc of Chapter 5</b><p>The Midwest kept the United States from having a ratified constitution until 1781. The deal that ended the standoff made the region the nation's common property and set up the question of how to govern it, which Congress answered with the Northwest Ordinance.</p></div>
+
+    <div class="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>Center for the Study of the American Constitution, <a href="https://csac.history.wisc.edu/wp-content/uploads/sites/281/2024/01/DC1-07-00_Introduction.pdf">Ratification of the Articles of Confederation, introduction</a> (PDF)</li>
+        <li>Center for the Study of the American Constitution, <a href="https://csac.history.wisc.edu/wp-content/uploads/sites/281/2024/01/DC1-06-00_Introduction_Ord.-Related-to-WL.pdf">Ordinances related to the western lands, introduction</a> (PDF)</li>
+        <li>Center for the Study of the American Constitution, <a href="https://archive.csac.history.wisc.edu/13._Maryland_Act_of_Ratification.pdf">Maryland Act of Ratification, February 2, 1781</a> (PDF)</li>
+        <li>Washington College, <a href="https://washcoll.edu/people_departments/offices/miller-library/archives-special-collections/archives-blog/articles_confederat.php">March 1, 1781: Maryland ratifies the Articles of Confederation</a></li>
+      </ul>
+    </div>
+    <div class="pager" id="pager-infant-america"></div>
+  </div>
+</div>
+
+<!-- CHAPTER 6: HOW THE MIDWEST WROTE THE CONSTITUTION -->
+<div class="view" id="v-constitution" data-view="constitution">
+  <div class="ch-wrap c2 cx" style="--rc:#b6403a">
+    <nav class="topbar" aria-label="Chapter navigation"><a href="#revolutionary">&larr; The Revolutionary Midwest</a><span class="pos">Chapter 6 of 6</span></nav>
+    <header class="ch-head" id="head-constitution"></header>
+    <p class="lead">On July 13, 1787, the Confederation Congress in New York passed the Northwest Ordinance to govern the Midwest. Ninety miles away in Philadelphia, the Constitutional Convention was still at work. The Ordinance, often called the first federal bill of rights, promised the people of the Midwest rights that would soon appear in the Constitution, the Bill of Rights and, in 1865, the Thirteenth Amendment.</p>
+
+    <div class="vid" id="ch6-video">
+      <a class="phone" href="https://youtube.com/shorts/yS_EaUVrXGc" target="_blank" rel="noopener" aria-label="Play the video on YouTube"></a>
+      <div class="info"><span class="ribbon" style="--rc:#b6403a">Video</span><h2>Watch the video</h2><a class="watch" href="https://youtube.com/shorts/yS_EaUVrXGc" target="_blank" rel="noopener">Watch on YouTube &#8599;</a><span class="more">Opens in a new tab.</span></div>
+    </div>
+
+    <h2 class="part"><span>Part 1</span>From the Ordinance to the Constitution</h2>
+    <p class="kicker">The Ordinance ends with six "articles of compact" meant to stand forever. Here is where their promises turn up in the nation's founding law.</p>
+    <div class="legend" aria-label="Key">
+      <span><i class="tag-d"></i>Copied almost word for word</span>
+      <span><i class="tag-w"></i>Added to the Constitution weeks after the Ordinance</span>
+      <span><i class="tag-s"></i>Shared roots in English law and state constitutions; the Ordinance was its first national guarantee</span>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th>Right</th><th>Northwest Ordinance, July 13, 1787</th><th>Constitution and amendments</th></tr></thead>
+        <tbody>
+          <tr><td class="topic">Freedom from slavery<small class="tag-d">Word for word</small></td>
+            <td><span class="q">"There shall be neither slavery nor involuntary servitude in the said territory, otherwise than in the punishment of crimes whereof the party shall have been duly convicted"</span><span class="src">Article 6</span></td>
+            <td><span class="q">"Neither slavery nor involuntary servitude, except as a punishment for crime whereof the party shall have been duly convicted, shall exist within the United States"</span><span class="src">Thirteenth Amendment, 1865</span></td></tr>
+          <tr><td class="topic">Fugitives from labor<small class="tag-w">Weeks later</small></td>
+            <td><span class="q">"any person escaping into the same, from whom labor or service is lawfully claimed in any one of the original States, such fugitive may be lawfully reclaimed"</span><span class="src">Article 6</span></td>
+            <td><span class="q">"No Person held to Service or Labour in one State, under the Laws thereof, escaping into another, shall ... be discharged from such Service or Labour"</span><span class="src">Article IV, Section 2, added August 29, 1787</span></td></tr>
+          <tr><td class="topic">Contracts<small class="tag-w">Weeks later</small></td>
+            <td><span class="q">"no law ought ever to be made, or have force in the said territory, that shall, in any manner whatever, interfere with or affect private contracts or engagements, bona fide, and without fraud, previously formed"</span><span class="src">Article 2</span></td>
+            <td><span class="q">"No State shall ... pass any ... Law impairing the Obligation of Contracts"</span><span class="src">Article I, Section 10, proposed August 28, 1787 by Rufus King, citing the Ordinance</span></td></tr>
+          <tr><td class="topic">Habeas corpus<small class="tag-w">Weeks later</small></td>
+            <td><span class="q">"The inhabitants of the said territory shall always be entitled to the benefits of the writ of habeas corpus"</span><span class="src">Article 2</span></td>
+            <td><span class="q">"The Privilege of the Writ of Habeas Corpus shall not be suspended, unless when in Cases of Rebellion or Invasion the public Safety may require it"</span><span class="src">Article I, Section 9, adopted August 28, 1787</span></td></tr>
+          <tr><td class="topic">Republican government<small class="tag-s">Shared roots</small></td>
+            <td><span class="q">"the constitution and government so to be formed, shall be republican"</span><span class="src">Article 5, carrying forward Jefferson's 1784 plan for the West</span></td>
+            <td><span class="q">"The United States shall guarantee to every State in this Union a Republican Form of Government"</span><span class="src">Article IV, Section 4</span></td></tr>
+          <tr><td class="topic">New, equal states<small class="tag-s">Shared roots</small></td>
+            <td><span class="q">"on an equal footing with the original States in all respects whatever"</span><span class="src">Article 5</span></td>
+            <td><span class="q">"New States may be admitted by the Congress into this Union"</span><span class="src">Article IV, Section 3. The Supreme Court later read equal footing into it.</span></td></tr>
+          <tr><td class="topic">Trial by jury<small class="tag-s">Shared roots</small></td>
+            <td><span class="q">"and of the trial by jury"</span><span class="src">Article 2</span></td>
+            <td><span class="q">"The Trial of all Crimes, except in Cases of Impeachment, shall be by Jury"</span><span class="src">Article III, Section 2; Sixth and Seventh Amendments</span></td></tr>
+          <tr><td class="topic">Religious liberty<small class="tag-s">Shared roots</small></td>
+            <td><span class="q">"No person, demeaning himself in a peaceable and orderly manner, shall ever be molested on account of his mode of worship or religious sentiments"</span><span class="src">Article 1</span></td>
+            <td><span class="q">"Congress shall make no law ... prohibiting the free exercise thereof"</span><span class="src">First Amendment, 1791</span></td></tr>
+          <tr><td class="topic">Bail, fines and punishment<small class="tag-s">Shared roots</small></td>
+            <td><span class="q">"All fines shall be moderate; and no cruel or unusual punishments shall be inflicted"</span><span class="src">Article 2, which also guarantees bail except in some capital cases</span></td>
+            <td><span class="q">"Excessive bail shall not be required, nor excessive fines imposed, nor cruel and unusual punishments inflicted"</span><span class="src">Eighth Amendment, 1791</span></td></tr>
+          <tr><td class="topic">Due process<small class="tag-s">Shared roots</small></td>
+            <td><span class="q">"No man shall be deprived of his liberty or property, but by the judgment of his peers or the law of the land"</span><span class="src">Article 2</span></td>
+            <td><span class="q">"nor be deprived of life, liberty, or property, without due process of law"</span><span class="src">Fifth Amendment, 1791</span></td></tr>
+          <tr><td class="topic">Taking property<small class="tag-s">Shared roots</small></td>
+            <td><span class="q">"full compensation shall be made for the same"</span><span class="src">Article 2, when the public takes property or services</span></td>
+            <td><span class="q">"nor shall private property be taken for public use, without just compensation"</span><span class="src">Fifth Amendment, 1791</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:10px">On a narrow screen, swipe the table sideways to see all three columns.</p>
+
+    <blockquote class="quote">"Mr. King moved to add, in the words used in the Ordinance of Congs. establishing new States, a prohibition on the States to interfere in private contracts."<cite>James Madison's notes of the Constitutional Convention, August 28, 1787</cite></blockquote>
+
+    <h2 class="part"><span>Part 2</span>One summer, two documents</h2>
+    <p class="kicker">Several men served in both bodies, and letters moved between New York and Philadelphia in a day or two.</p>
+    <ol class="tl">
+      <li><div class="d">May 29, 1787</div><div><h3>The Virginia Plan</h3><p>Edmund Randolph's opening plan at the Convention already calls for the national government to guarantee each state a republican government, an idea Jefferson had written into his 1784 plan for the West.</p></div></li>
+      <li><div class="d">July 1787</div><div><h3>The Ohio Company lobbies</h3><p>Manasseh Cutler arrives in New York to buy a huge tract in Ohio for New England veterans. Congress moves quickly to set up a government for the territory.</p></div></li>
+      <li class="big"><div class="d">July 13, 1787</div><div><h3>The Northwest Ordinance passes</h3><p>Nathan Dane of Massachusetts adds Article 6, banning slavery, at the last stage. The Ordinance passes with one dissenting vote.</p><span class="gw">The first federal bill of rights</span></div></li>
+      <li class="big"><div class="d">Aug 28, 1787</div><div><h3>Contracts and habeas corpus</h3><p>The Convention adopts the habeas corpus clause. Rufus King moves a contracts clause in the words of the Ordinance; it becomes part of Article I, Section 10.</p></div></li>
+      <li><div class="d">Aug 29, 1787</div><div><h3>The fugitive clause</h3><p>The Convention adopts a fugitive slave clause much like the proviso in the Ordinance's Article 6.</p></div></li>
+      <li><div class="d">Sept 17, 1787</div><div><h3>The Constitution is signed</h3><p>Article IV gives Congress the power to govern territories and admit new states, powers the Confederation Congress had used in the Ordinance without clear authority.</p></div></li>
+      <li><div class="d">Aug 7, 1789</div><div><h3>The new Congress adopts it again</h3><p>The First Congress re-enacts the Northwest Ordinance under the Constitution, and President Washington signs it.</p></div></li>
+      <li><div class="d">Dec 15, 1791</div><div><h3>The Bill of Rights</h3><p>The first ten amendments are ratified, making national many protections the Midwest had held since 1787.</p></div></li>
+      <li class="big"><div class="d">Dec 1865</div><div><h3>The Thirteenth Amendment</h3><p>After a Civil War in which the Midwest sent hundreds of thousands of soldiers, the Ordinance's ban on slavery, nearly word for word, becomes the law of the whole nation.</p></div></li>
+    </ol>
+
+    <blockquote class="quote">"All this has been done; and done without the least color of constitutional authority."<cite>James Madison, The Federalist No. 38, 1788, on Congress's government of the western territory under the Articles</cite></blockquote>
+
+    <div class="note"><b>A promise that did not carry over</b><p>Article 3 of the Ordinance pledged that "the utmost good faith shall always be observed towards the Indians" and that their land would not be taken without their consent. No such guarantee went into the Constitution, and within a few years the United States was at war with the Native nations of the Ohio Country.</p></div>
+    <div class="endcap"><b>The arc of Chapter 6</b><p>Congress wrote the Northwest Ordinance to govern a frontier. Its guarantees of liberty, its rules for new and equal republican states, and in the end its ban on slavery became part of the law of the whole United States.</p></div>
+
+    <div class="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>Northwest Ordinance, 1787, full text, <a href="https://avalon.law.yale.edu/18th_century/nworder.asp">Avalon Project, Yale Law School</a></li>
+        <li>National Archives, <a href="https://www.archives.gov/milestone-documents/northwest-ordinance">Northwest Ordinance (1787)</a></li>
+        <li>James Madison's notes, August 28, 1787, <a href="https://avalon.law.yale.edu/18th_century/debates_828.asp">Avalon Project</a></li>
+        <li>The Federalist No. 38, <a href="https://teachingamericanhistory.org/library/document/federalist-no-38/">Teaching American History</a></li>
+        <li>National Archives, <a href="https://www.archives.gov/founding-docs/constitution-transcript">The Constitution: a transcription</a> and <a href="https://www.archives.gov/founding-docs/bill-of-rights-transcript">The Bill of Rights: a transcription</a></li>
+        <li>National Archives, <a href="https://www.archives.gov/milestone-documents/13th-amendment">13th Amendment to the U.S. Constitution</a></li>
+      </ul>
+    </div>
+    <div class="pager" id="pager-constitution"></div>
+  </div>
+</div>
+
+<!-- PLACEHOLDER CHAPTER VIEW (unused once every chapter has a page) -->
+<div class="view" id="v-chapter" data-view="chapter">
+  <div class="ch-wrap">
+    <nav class="topbar" aria-label="Chapter navigation"><a href="#revolutionary">&larr; The Revolutionary Midwest</a><span class="pos" id="ch-pos"></span></nav>
+    <header class="ch-head" id="ch-head"></header>
+    <section class="soon" id="ch-soon">
+      <h2>This chapter is in production</h2>
+      <p>The full chapter will appear here.</p>
+    </section>
+    <div class="pager" id="ch-pager"></div>
+  </div>
+</div>
+
+<script>
+var CHAPTERS = [
+  { slug:"declaration", rc:"var(--gold)", home:"<span class=\"s\">how the</span><br><span class=\"c\">DECLARATION of INDEPENDENCE</span> <span class=\"s\">is</span> <span class=\"b\">OBSESSED</span> <span class=\"s\">with the</span> <span class=\"b\">MIDWEST</span>",
+    title:"<span class=\"s\">how the</span> <span class=\"c\">DECLARATION of INDEPENDENCE</span><br><span class=\"s\">is</span> <span class=\"b\">OBSESSED</span> <span class=\"s\">with the</span> <span class=\"b\">MIDWEST</span>" },
+  { slug:"washington", rc:"#3d7487",
+    title:"<span class=\"b\">TRIGGERED:</span><br><span class=\"s\">how the</span> <span class=\"c\">MIDWEST</span> <span class=\"b\">STARTED</span><br><span class=\"s\">the</span> <span class=\"b\">REVOLUTION</span><br><span class=\"m\">(and launched George Washington)</span>" },
+  { slug:"battles", rc:"var(--red)",
+    title:"<span class=\"b\">REVOLUTION IN THE HEARTLAND:</span><br><span class=\"s\">the</span> <span class=\"c\">20 FORGOTTEN REVOLUTIONARY WAR</span> <span class=\"m\">Battles</span><br><span class=\"s\">in the</span> <span class=\"b\">MIDWEST</span>" },
+  { slug:"franklin", rc:"var(--gold)",
+    title:"<span class=\"b\">BEN FRANKLIN’S BOOTY:</span><br><span class=\"s\">the Midwest,</span><br><span class=\"b\">REVOLUTIONARY WAR PRIZE</span>" },
+  { slug:"infant-america", rc:"var(--teal)",
+    title:"<span class=\"b\">LAND GRAB:</span><br><span class=\"s\">how the</span> <span class=\"c\">Midwest</span> <span class=\"b\">nearly killed</span> <span class=\"m\">America</span><br><span class=\"s\">before it was even</span> <span class=\"b\">BORN</span>" },
+  { slug:"constitution", rc:"var(--red)",
+    title:"<span class=\"s\">how the</span><br><span class=\"c\">MIDWEST</span> <span class=\"b\">WROTE</span><br><span class=\"s\">the</span> <span class=\"b\">US CONSTITUTION</span>" }
+];
+
+// Stand-in art for chapters without images yet (chapter 1 uses the real facsimile).
+var ART = {
+ washington:'<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="#e9d6a4"/><path d="M0 40 C40 20 90 30 120 60 C150 90 140 130 100 140 C60 150 20 120 0 130Z" fill="#a9c6d6"/><path d="M120 150 C170 120 230 130 270 160 L300 170 L300 220 L120 220Z" fill="#d99b9a" opacity=".8"/><path d="M175 40 C215 30 250 50 245 80 C240 100 205 105 185 90 C170 75 165 55 175 40Z" fill="#a9c6d6"/><g stroke="#b6403a" stroke-width="3" stroke-linecap="round"><path d="M70 90l12 12M82 90l-12 12"/><path d="M210 128l12 12M222 128l-12 12"/></g><rect x="165" y="20" width="120" height="170" rx="3" fill="#f3e7c8" stroke="#c9b27c" transform="rotate(4 225 105)"/><g fill="#8b7a55" opacity=".7" transform="rotate(4 225 105)"><rect x="180" y="50" width="90" height="4"/><rect x="180" y="64" width="80" height="4"/><rect x="180" y="78" width="88" height="4"/><rect x="180" y="92" width="70" height="4"/><rect x="180" y="106" width="84" height="4"/></g></svg>',
+ battles:'<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="#b9c79c"/><path d="M0 0H70L90 60 60 120 0 150Z" fill="#c9bcc6"/><path d="M190 0H300V220H230L200 140 215 70Z" fill="#e0a9a3"/><path d="M60 40C90 20 130 30 150 55C165 80 140 100 110 95C80 90 50 70 60 40Z" fill="#8fb1c8"/><path d="M150 50C190 40 230 60 215 90C200 105 170 100 155 85Z" fill="#8fb1c8"/><path d="M40 170C90 140 150 150 210 120" stroke="#5f7a4c" stroke-width="2" fill="none" stroke-dasharray="4 4"/><g stroke="#b6403a" stroke-width="3" stroke-linecap="round"><path d="M80 150l10 10M90 150l-10 10"/><path d="M140 130l10 10M150 130l-10 10"/><path d="M190 120l10 10M200 120l-10 10"/><path d="M110 100l10 10M120 100l-10 10"/><path d="M215 60l10 10M225 60l-10 10"/></g></svg>',
+ franklin:'<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#8a6b4a"/><stop offset=".45" stop-color="#cdb28b"/><stop offset="1" stop-color="#efe1c3"/></linearGradient></defs><rect width="300" height="220" fill="url(#fg)"/><text x="292" y="44" text-anchor="end" font-family="Newsreader, serif" font-style="italic" font-size="22" fill="#6d5a40">Articles of Peace</text><g fill="#7d6a4b" opacity=".55"><rect x="150" y="66" width="140" height="4"/><rect x="170" y="82" width="120" height="4"/><rect x="156" y="98" width="134" height="4"/><rect x="180" y="114" width="110" height="4"/><rect x="164" y="130" width="126" height="4"/></g><g fill="#5a4630" opacity=".85"><circle cx="48" cy="120" r="24"/><rect x="22" y="142" width="52" height="80" rx="18"/><circle cx="104" cy="140" r="22" fill="#6f5a3e"/><rect x="80" y="160" width="50" height="60" rx="16" fill="#6f5a3e"/></g></svg>',
+ "infant-america":'<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="#f3d8b0"/><rect y="70" width="300" height="46" fill="#f2a93b"/><rect y="116" width="300" height="40" fill="#f08a9a" opacity=".8"/><g stroke="#e0932a" stroke-width="5" opacity=".9"><path d="M170 120l60 36M190 120l60 36M210 120l60 36M230 120l60 36M150 120l60 36"/></g><path d="M40 30C70 15 120 25 130 55C135 80 100 95 70 90C40 85 20 55 40 30Z" fill="#c9dbe0" stroke="#7d6a4b"/><path d="M150 70C190 55 245 70 240 100C232 125 190 130 160 118C140 108 135 85 150 70Z" fill="#c9dbe0" stroke="#7d6a4b"/></svg>',
+ constitution:'<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="#f1e2bd"/><text x="150" y="30" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" letter-spacing="1.5" fill="#4a3f33">AN ORDINANCE FOR THE GOVERNMENT</text><text x="150" y="48" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" letter-spacing="1.5" fill="#4a3f33">OF THE TERRITORY NORTHWEST</text><text x="150" y="66" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" letter-spacing="1.5" fill="#4a3f33">OF THE RIVER OHIO</text><g fill="#7d6a4b" opacity=".5"><rect x="20" y="84" width="260" height="3"/><rect x="20" y="94" width="250" height="3"/><rect x="20" y="104" width="262" height="3"/><rect x="20" y="114" width="240" height="3"/></g><text x="150" y="176" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-weight="500" font-size="52" fill="#a0612a">We the People</text></svg>'
+};
+
+
+var MODULES = [
+  { slug:"revolutionary", href:"#revolutionary", pre:"The", lines:["REVOLUTIONARY","MIDWEST"], extra:
+     '<path d="M215 0H300V270H215L205 140Z" fill="#9fb27e" opacity=".75"/><path d="M300 0H400V270H300Z" fill="#dba5a0" opacity=".75"/><path d="M-200 0H215L205 140 150 270H-200Z" fill="#b7aeb9" opacity=".3"/><g fill="#b6403a"><circle cx="150" cy="150" r="3"/><circle cx="210" cy="170" r="3"/><circle cx="270" cy="120" r="3"/><circle cx="300" cy="190" r="3"/><circle cx="240" cy="220" r="3"/></g>',
+     labels:[{t:"Pennsylvania",x:72,y:86}] },
+  { slug:"native-american", href:"#native-american", pre:"The", lines:["NATIVE","AMERICAN","MIDWEST"], extra:"",
+     labels:[{t:"Nouvelle France",x:48,y:6},{t:"Menominee",x:20,y:40},{t:"Huron",x:64,y:22},{t:"Ottawa",x:24,y:52},{t:"Iroquois",x:78,y:36},{t:"Winnebago",x:16,y:66},{t:"Potawatomi",x:34,y:62},{t:"Miami",x:34,y:80},{t:"Shawnee",x:36,y:91}] },
+  { slug:"african-american", href:"https://africanamericanmidwest.com", ext:"AfricanAmericanMidwest.com", pre:"The", lines:["AFRICAN","AMERICAN","MIDWEST"],
+     extra:'<g stroke="#2a2622" stroke-width="3" fill="none" stroke-linecap="round"><path d="M60 270C100 235 140 215 175 205"/><path d="M130 270C150 240 165 215 182 198"/><path d="M215 270C225 240 222 215 212 190"/></g><g fill="#2a2622"><path d="M175 205l-14 1 9 -9z"/><path d="M182 198l-3 12 -8 -7z"/><path d="M212 190l-9 9 -2 -12z"/></g>', labels:[] },
+  { slug:"immigrant", href:"#immigrant", pre:"The", lines:["IMMIGRANT","MIDWEST"], extra:"",
+     labels:[{t:"Finns",x:24,y:8,sc:1},{t:"Norwegians",x:16,y:26,sc:1},{t:"Latinos",x:12,y:48,sc:1},{t:"Polish",x:24,y:64,sc:1},{t:"Irish",x:14,y:80,sc:1},{t:"Appalachian",x:40,y:90,sc:1},{t:"Arab",x:58,y:80,sc:1},{t:"Lithuanian",x:72,y:48,sc:1},{t:"German",x:78,y:84,sc:1}] }
+];
+var MODTITLE = { "native-american":["The","NATIVE AMERICAN MIDWEST"], "immigrant":["The","IMMIGRANT MIDWEST"] };
+
+var tilesEl = document.getElementById("tiles"), navEl = document.getElementById("mdp-nav");
+MODULES.forEach(function(m){
+  var a = document.createElement("a");
+  a.className = "tile"; a.href = m.href;
+  if (m.ext) { a.target = "_blank"; a.rel = "noopener"; }
+  var labels = m.labels.map(function(l){
+    return '<span class="lbl' + (l.sc ? ' sc' : '') + '" style="left:' + l.x + '%;top:' + l.y + '%">' + l.t + '</span>';
+  }).join("");
+  a.innerHTML =
+    '<div class="map" aria-hidden="true"><svg viewBox="0 0 400 270" preserveAspectRatio="xMaxYMid meet">' + m.extra + '<use href="#lakes" width="400" height="270"/></svg></div>' +
+    '<div class="shade"></div>' +
+    '<div class="txt"><div class="ttl"><i>' + m.pre + '</i>' + m.lines.join("<br>") + '</div><div class="go">Explore the chapter &rarr;</div></div>' +
+    (m.ext ? '<span class="ext">' + m.ext + ' &#8599;</span>' : '');
+  // labels sit over the map area (right 66%)
+  var mapLabels = document.createElement("div");
+  mapLabels.setAttribute("aria-hidden","true");
+  mapLabels.style.cssText = "position:absolute;right:0;top:0;height:100%;aspect-ratio:400/270";
+  mapLabels.innerHTML = labels;
+  a.insertBefore(mapLabels, a.querySelector(".shade"));
+  tilesEl.appendChild(a);
+
+  var n = document.createElement("a");
+  n.href = m.href; n.textContent = m.lines.join(" ").replace(/\b(\w)(\w+)/g, function(_, f, r){ return f + r.toLowerCase(); }).replace(/^/, "");
+  if (m.ext) { n.target = "_blank"; n.rel = "noopener"; }
+  navEl.appendChild(n);
+});
+
+var cardsEl = document.getElementById("cards");
+CHAPTERS.forEach(function(c, i){
+  var a = document.createElement("a");
+  a.className = "card" + (i % 2 ? " flip" : "");
+  a.href = "#" + c.slug;
+  a.style.setProperty("--rc", c.rc);
+  var art = (i === 0) ? '<div class="art ch1" role="img" aria-label="Detail of the Declaration of Independence facsimile with highlighted passages"></div>'
+                      : '<div class="art" aria-hidden="true">' + ART[c.slug] + '</div>';
+  a.innerHTML = art +
+    '<div class="body"><span class="ribbon" style="--rc:' + c.rc + '">Chapter ' + (i+1) + '</span>' +
+    '<h2 class="t">' + (c.home || c.title) + '</h2><span class="arrow" aria-hidden="true">&rarr;</span></div>';
+  cardsEl.appendChild(a);
+});
+
+function pagerHTML(i){
+  var prev = i > 0 ? '<a href="#' + CHAPTERS[i-1].slug + '">&larr; Chapter ' + i + '</a>' : '<a href="#revolutionary">&larr; Home</a>';
+  var next = i < CHAPTERS.length - 1 ? '<a href="#' + CHAPTERS[i+1].slug + '">Chapter ' + (i+2) + ' &rarr;</a>' : '<a href="#revolutionary">Home &rarr;</a>';
+  return prev + next;
+}
+function headHTML(i){
+  var c = CHAPTERS[i];
+  return '<span class="ribbon" style="--rc:' + c.rc + '">Chapter ' + (i+1) + '</span><h1 class="t">' + c.title + '</h1>';
+}
+document.getElementById("head-declaration").innerHTML = headHTML(0);
+document.getElementById("pager-declaration").innerHTML = pagerHTML(0);
+document.getElementById("head-washington").innerHTML = headHTML(1);
+document.getElementById("pager-washington").innerHTML = pagerHTML(1);
+["battles","franklin","infant-america","constitution"].forEach(function(sl){
+  var i = -1; CHAPTERS.forEach(function(c, j){ if (c.slug === sl) i = j; });
+  document.getElementById("head-" + sl).innerHTML = headHTML(i);
+  document.getElementById("pager-" + sl).innerHTML = pagerHTML(i);
+});
+
+function route(){
+  var h = (location.hash || "#mdp").slice(1);
+  var rowSel = null, mm = h.match(/^declaration\/r(\d+)$/);
+  if (mm) { h = "declaration"; rowSel = parseInt(mm[1], 10); }
+  var idx = -1;
+  CHAPTERS.forEach(function(c, i){ if (c.slug === h) idx = i; });
+  var view = "mdp";
+  if (h === "revolutionary") view = "revolutionary";
+  else if (MODTITLE[h]) view = "module";
+  else if (idx === 0) view = "declaration";
+  else if (idx === 1) view = "washington";
+  else if (idx > 1 && document.querySelector('.view[data-view="' + CHAPTERS[idx].slug + '"]')) view = CHAPTERS[idx].slug;
+  else if (idx > 0) view = "chapter";
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("on", v.getAttribute("data-view") === view); });
+  if (view === "chapter") {
+    var c = CHAPTERS[idx];
+    document.getElementById("ch-head").innerHTML = headHTML(idx);
+    document.getElementById("ch-pos").textContent = "Chapter " + (idx+1) + " of 6";
+    document.getElementById("ch-pager").innerHTML = pagerHTML(idx);
+    document.getElementById("ch-soon").style.setProperty("--rc", c.rc);
+  }
+  if (view === "module") {
+    var t = MODTITLE[h];
+    document.getElementById("mod-head").innerHTML = '<h1 class="t"><span class="s">' + t[0] + '</span><br><span class="b">' + t[1] + '</span></h1>';
+  }
+  var names = { mdp:"The Midwest Documentary Project", revolutionary:"Revolutionary Midwest", module:(MODTITLE[h] ? MODTITLE[h][1] : "") };
+  document.title = (idx >= 0) ? "Revolutionary Midwest, Chapter " + (idx+1) : names[view];
+  window.scrollTo(0, 0);
+  if (view === "declaration" && typeof pinRow === "function") pinRow(rowSel);
+}
+window.addEventListener("hashchange", route);
+route();
+
+// Highlight rectangles are [x, y, width, height] in the 2400 x 2840 coordinate space of the facsimile image.
+var ROWS = [
+  { text: "He has endeavoured to prevent the population of these States",
+    exp: "Proclamation of 1763 preventing migration west of the Appalachian Mountains",
+    shapes: [[1300,1098,1090,58],[92,1144,1196,58]] },
+  { text: "raising the conditions of new Appropriations of Lands",
+    exp: "Proclamation and other laws prevented acquisition of lands in the Midwest (Ohio Valley, etc.)",
+    shapes: [[1280,1144,690,58]] },
+  { text: "Standing Armies without the Consent of our legislatures. He has affected to render the Military independent of and superior to the Civil power.",
+    exp: "Britain began stationing British soldiers in the American colonies following the French-British-Native American War for the Midwest (French and Indian War)",
+    shapes: [[2048,1214,292,62],[92,1262,454,64]] },
+  { text: "He has combined with others to subject us to a jurisdiction foreign to our constitution, and unacknowledged by our laws; giving his Assent to their Acts of pretended Legislation:",
+    exp: "Britain made the Midwest part of the province of Quebec, ruled in part under French-Catholic legal tradition",
+    shapes: [] },
+  { text: "For Quartering large bodies of armed troops among us: For protecting them, by a mock Trial, from punishment for any Murders which they should commit on the Inhabitants of these States:",
+    exp: "Troop build up during/following French-Indian-British War (French & Indian War)",
+    shapes: [] },
+  { text: "For imposing Taxes on us without our Consent",
+    exp: "The Taxes of the 1760s and 70s were meant to pay the war debt from the French-Indian-British War (French & Indian War)",
+    shapes: [[562,1380,626,36]] },
+  { text: "For abolishing the free System of English Laws in a neighbouring Province, establishing therein an Arbitrary government, and enlarging its Boundaries so as to render it at once an example and fit instrument for introducing the same absolute rule into these Colonies",
+    exp: "The Quebec Act; Britain made the Midwest part of the province of Quebec, ruled in part under French-Catholic legal tradition",
+    shapes: [[562,1410,1756,44],[90,1448,1334,72]] },
+  { text: "He has excited domestic insurrections amongst us, and has endeavoured to bring on the inhabitants of our frontiers, the merciless Indian Savages, whose known rule of warfare, is an undistinguished destruction of all ages, sexes and conditions.",
+    exp: "Protesting British alliances with Native American tribes in the Midwest and elsewhere",
+    shapes: [[1304,1648,1082,62],[90,1702,620,62]] },
+  { text: "Richard Henry Lee<br>Thomas Jefferson<br>Benjamin Franklin",
+    exp: "Midwest land speculators",
+    shapes: [] }
+];
+
+var NS = "http://www.w3.org/2000/svg";
+var svg = document.getElementById("overlay");
+var rowsEl = document.getElementById("rows");
+var rowEls = [], groupEls = [];
+var hover = null, pinned = null;
+
+ROWS.forEach(function(r, i){
+  var el = document.createElement("div");
+  el.className = "row";
+  el.tabIndex = 0;
+  el.setAttribute("role", "button");
+  el.setAttribute("aria-pressed", "false");
+  var t = document.createElement("div"); t.className = "txt"; t.innerHTML = r.text;
+  if (!r.shapes.length) {
+    var n = document.createElement("span"); n.className = "nomark"; n.textContent = "Not highlighted on the facsimile";
+    t.appendChild(n);
+  }
+  var e = document.createElement("div"); e.className = "exp"; e.textContent = r.exp;
+  el.appendChild(t); el.appendChild(e);
+  rowsEl.appendChild(el); rowEls[i] = el;
+
+  el.addEventListener("mouseenter", function(){ hover = i; paint(); });
+  el.addEventListener("mouseleave", function(){ hover = null; paint(); });
+  el.addEventListener("focus", function(){ hover = i; paint(); });
+  el.addEventListener("blur", function(){ hover = null; paint(); });
+  el.addEventListener("click", function(){ toggle(i); reveal(groupEls[i]); });
+  el.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(i); reveal(groupEls[i]); }
+  });
+
+  if (r.shapes.length) {
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "region");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", r.text.replace(/<br>/g, ", ").slice(0, 80));
+    r.shapes.forEach(function(s){
+      var rc = document.createElementNS(NS, "rect");
+      rc.setAttribute("x", s[0]); rc.setAttribute("y", s[1]);
+      rc.setAttribute("width", s[2]); rc.setAttribute("height", s[3]);
+      rc.setAttribute("rx", 12);
+      g.appendChild(rc);
+    });
+    svg.appendChild(g); groupEls[i] = g;
+    g.addEventListener("mouseenter", function(){ hover = i; paint(); });
+    g.addEventListener("mouseleave", function(){ hover = null; paint(); });
+    g.addEventListener("focus", function(){ hover = i; paint(); });
+    g.addEventListener("blur", function(){ hover = null; paint(); });
+    g.addEventListener("click", function(ev){ ev.stopPropagation(); toggle(i); reveal(rowEls[i]); });
+    g.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(i); reveal(rowEls[i]); }
+    });
+  }
+});
+
+function pinRow(i){ hover = null; pinned = (i === null || isNaN(i) || !rowEls[i]) ? null : i; paint(); if (pinned !== null) setTimeout(function(){ rowEls[pinned].scrollIntoView({block:"center"}); }, 50); }
+function toggle(i){ pinned = (pinned === i) ? null : i; paint(); }
+
+function paint(){
+  var act = (hover !== null) ? hover : pinned;
+  rowEls.forEach(function(el, i){
+    var on = (i === act);
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-pressed", String(i === pinned));
+  });
+  groupEls.forEach(function(g, i){
+    if (g) g.classList.toggle("on", i === act);
+  });
+}
+
+// Bring the linked element into view after a click if it is off screen.
+function reveal(el){
+  if (!el) return;
+  var b = el.getBoundingClientRect();
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  if (b.top < 0 || b.bottom > vh) {
+    var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" }); }
+    catch (e) { el.scrollIntoView(); }
+  }
+}
+
+(function(){ var m0 = (location.hash||"").match(/^#declaration\/r(\d+)$/); if (m0) pinRow(parseInt(m0[1],10)); })();
+
+document.addEventListener("keydown", function(ev){
+  if (ev.key === "Escape") { pinned = null; hover = null; paint(); }
+});
+document.querySelector(".facs").addEventListener("click", function(){ pinned = null; paint(); });
+
+</script>
+</body>
+</html>
